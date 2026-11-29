@@ -1,30 +1,5 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { WhyCheapAnswer } from '@/components/faq/WhyCheapAnswer';
-
-const faqs = [
-  {
-    question: "Why are the fragrances so cheap, is there a catch?",
-    answer: "why-cheap"
-  },
-  {
-    question: "How can I know my package will be shipped?",
-    answer: "packaging-video"
-  },
-  {
-    question: "What is the shipping like?",
-    answer: "Shipping times take around 4–6 business days to all countries in the EU and UK, and 6–8 business days outside of the EU."
-  },
-  {
-    question: "How can I track my package?",
-    answer: "After ordering, you receive a DHL tracking number and updates about your order."
-  },
-  {
-    question: "What if i dont like the fragrance or change my mind?",
-    answer: "return-policy"
-  }
-];
+import { FaqList } from '@/components/faq/FaqList';
 
 export const FAQSection = () => {
   return (
@@ -40,31 +15,7 @@ export const FAQSection = () => {
           <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-foreground text-center mb-8 md:mb-12">
             Frequently Asked Questions
           </h2>
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`faq-${index}`} className="border-border">
-                <AccordionTrigger className="text-sm md:text-base text-foreground text-left">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
-                  {faq.answer === "why-cheap" ? (
-                    <WhyCheapAnswer />
-                  ) : faq.answer === "return-policy" ? (
-                    <span>
-                      We offer a relatively flexible return and refund policy. Please read it{' '}
-                      <Link to="/return-policy" className="text-accent font-medium hover:underline">here</Link>.
-                    </span>
-                  ) : faq.answer === "packaging-video" ? (
-                    <span>
-                      As an optional service, we allow customers to see a video of their items being packaged in real time and their name visible, with bonus samples and gifts added if you consent to it being posted. If you contact us with your order number and email as soon as you order, we'll send you a video of us packing your exact items with your name showing in the background for authenticity, it will only be posted with your consent.
-                    </span>
-                  ) : (
-                    faq.answer
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqList variant="home" />
         </motion.div>
       </div>
     </section>
