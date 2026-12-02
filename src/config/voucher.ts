@@ -1,5 +1,5 @@
 // Single source of truth for the Eneba voucher brand used at checkout.
-// To switch brands, run: node scripts/voucher-brand.mjs rewarble   (or: rewup)
+// To switch brands, run: node scripts/voucher-brand.mjs evixcard | rewup | rewarble
 // The script flips ACTIVE_VOUCHER below and swaps the brand name in all customer-facing copy.
 export const VOUCHER_BRANDS = {
   rewarble: {
@@ -16,9 +16,16 @@ export const VOUCHER_BRANDS = {
     enebaUrl: 'https://www.eneba.com/rewup-rewup-paypal-20-gbp-voucher-global',
     videoUrl: '/videos/checkout-tutorial-rewup.mp4',
   },
+  evixcard: {
+    name: 'EvixCard',
+    route: 'evixcard',
+    iconUrl: '/images/evixcard-icon.png',
+    enebaUrl: 'https://www.eneba.com/evixcard-evixcard-paypal-gift-card-35-eur-key-global',
+    videoUrl: '/videos/checkout-tutorial-evixcard.mp4',
+  },
 } as const;
 
-export const ACTIVE_VOUCHER: keyof typeof VOUCHER_BRANDS = 'rewup';
+export const ACTIVE_VOUCHER: keyof typeof VOUCHER_BRANDS = 'evixcard';
 
 export const VOUCHER = VOUCHER_BRANDS[ACTIVE_VOUCHER];
 

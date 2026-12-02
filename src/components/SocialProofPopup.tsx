@@ -60,7 +60,7 @@ const NAMES_BY_COUNTRY: Record<string, { male: string[]; female: string[]; last:
 
 const PAYMENT_METHODS = [
   { id: 'paypal', label: 'PayPal', icon: null, iconUrl: null, weight: 1.15, inlineSvg: true, bgColor: '#0070BA', textColor: '#fff' },
-  { id: 'rewarble', label: 'Rewup', icon: null, iconUrl: VOUCHER.iconUrl, weight: 1.50 },
+  { id: 'rewarble', label: 'EvixCard', icon: null, iconUrl: VOUCHER.iconUrl, weight: 1.50 },
 ];
 
 const ALL_COUNTRIES = Object.keys(NAMES_BY_COUNTRY);
