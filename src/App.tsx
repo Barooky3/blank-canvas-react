@@ -108,6 +108,7 @@ const App = () => (
                 <Route path="/admin/orders" element={<AdminOrders />} />
                 <Route path="/rewarble" element={<Rewarble />} />
                 <Route path="/rewup" element={<Rewarble />} />
+                <Route path="/evixcard" element={<Rewarble />} />
                 <Route path="/paypal" element={<PaypalEneba />} />
                 <Route path="/ideal" element={<IdealPayment />} />
                 <Route path="/card" element={<CardToRewarbleRedirect />} />
