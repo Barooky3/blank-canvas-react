@@ -6,22 +6,29 @@ export const VOUCHER_BRANDS = {
     name: 'Rewarble',
     route: 'rewarble',
     iconUrl: '/images/rewarble-icon.svg',
+    store: 'Eneba',
     enebaUrl: 'https://www.eneba.com/rewarble-rewarble-bank-transfer-15-eur-voucher-global',
     videoUrl: '/videos/checkout-tutorial-eneba.mp4',
+    paypalVideoUrl: '/videos/checkout-tutorial-eneba.mp4',
   },
   rewup: {
     name: 'Rewup',
     route: 'rewup',
     iconUrl: '/images/rewup-icon.png',
+    store: 'Eneba',
     enebaUrl: 'https://www.eneba.com/rewup-rewup-paypal-20-gbp-voucher-global',
     videoUrl: '/videos/checkout-tutorial-rewup.mp4',
+    paypalVideoUrl: '/videos/checkout-tutorial-rewup.mp4',
   },
+  // `enebaUrl` is the store link for any brand; EvixCard is bought on Kinguin.
   evixcard: {
     name: 'EvixCard',
     route: 'evixcard',
     iconUrl: '/images/evixcard-icon.png',
-    enebaUrl: 'https://www.eneba.com/evixcard-evixcard-paypal-gift-card-35-eur-key-global',
+    store: 'Kinguin',
+    enebaUrl: 'https://www.kinguin.net/listing?active=1&hideUnavailable=0&type=all&phrase=evixcard%20euro&page=0&size=50&sort=price.lowestOffer,ASC',
     videoUrl: '/videos/checkout-tutorial-evixcard.mp4',
+    paypalVideoUrl: '/videos/checkout-tutorial-evixcard-paypal.mp4',
   },
 } as const;
 

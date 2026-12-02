@@ -153,28 +153,28 @@ const PaypalEneba = () => {
             <div className="flex gap-3">
               <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#0070BA] text-white text-xs font-bold shrink-0 mt-0.5">1</span>
               <div>
-                <p className="text-sm font-medium text-foreground">Buy a EvixCard voucher on Eneba</p>
+                <p className="text-sm font-medium text-foreground">Buy an EvixCard gift card on Kinguin</p>
                 <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                  Open the EvixCard voucher on Eneba and under <em>Value</em> pick card amount(s) that add up to <strong>at least your order amount</strong>{orderTotal ? <> (<strong>€{orderTotal}</strong>)</> : null}. You can combine several cards if needed.
+                  Open the EvixCard EUR gift cards on Kinguin (sorted from lowest to highest value) and pick card amount(s) that add up to <strong>at least your order amount</strong>{orderTotal ? <> (<strong>€{orderTotal}</strong>)</> : null}. You can combine several cards if needed.
                 </p>
                 <Button type="button" variant="outline" size="sm" className="mt-2 text-xs"
                   onClick={() => window.open(ENEBA_URL, '_blank', 'noopener,noreferrer')}>
-                  <ExternalLink className="h-3 w-3 mr-1.5" />Open EvixCard on Eneba
+                  <ExternalLink className="h-3 w-3 mr-1.5" />Open EvixCard on Kinguin
                 </Button>
               </div>
             </div>
             <div className="flex gap-3">
               <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#0070BA] text-white text-xs font-bold shrink-0 mt-0.5">2</span>
               <div>
-                <p className="text-sm font-medium text-foreground">Pay with PayPal on Eneba</p>
-                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Press <strong>Buy now</strong> and select <strong>PayPal</strong> at Eneba checkout. Your EvixCard code is emailed to you instantly (also shown on your Eneba order page).</p>
+                <p className="text-sm font-medium text-foreground">Pay with PayPal on Kinguin</p>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">On the card&apos;s page press <strong>Buy with PayPal</strong> and complete the payment. Kinguin then emails you; press <strong>Claim here</strong> in that email to reveal your EvixCard code.</p>
               </div>
             </div>
             <div className="flex gap-3">
               <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#0070BA] text-white text-xs font-bold shrink-0 mt-0.5">3</span>
               <div>
                 <p className="text-sm font-medium text-foreground">Paste your code below</p>
-                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Copy the EvixCard gift card code (letters and numbers) and paste it below. If you bought more than one card, tap <strong>Add another code</strong> for each one.</p>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Copy the EvixCard gift card code (<strong>not</strong> the Kinguin order number) and paste it below. If you bought more than one card, tap <strong>Add another code</strong> for each one.</p>
               </div>
             </div>
             <div className="flex gap-3">
@@ -183,6 +183,15 @@ const PaypalEneba = () => {
                 <p className="text-sm font-medium text-foreground">Confirm your payment</p>
                 <p className="text-xs text-muted-foreground mt-0.5">Your code is sent to EvixCard for validation. Funds are only released once delivery to your address is complete.</p>
               </div>
+            </div>
+            <div className="pt-3 border-t border-border">
+              <p className="text-xs font-semibold text-foreground tracking-wide mb-2">Watch how it works</p>
+              <video controls playsInline preload="metadata" className="w-full aspect-video bg-black rounded-lg">
+                <source src={VOUCHER.paypalVideoUrl} type="video/mp4" />
+              </video>
+              <p className="text-xs text-muted-foreground leading-relaxed mt-2">
+                Step-by-step: open EvixCard on Kinguin → pick a EUR card that covers your total → tap &quot;Buy with PayPal&quot; and pay → press &quot;Claim here&quot; in the Kinguin email → paste the code here and confirm.
+              </p>
             </div>
             <div className="mt-2 pt-3 border-t border-border">
               <PaymentMethodExplainer />

@@ -178,12 +178,12 @@ const Rewarble = () => {
               <div className="flex gap-3">
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#7C3AED] text-white text-xs font-bold shrink-0 mt-0.5">1</span>
                 <div>
-                  <p className="text-sm font-medium text-foreground">Buy a EvixCard voucher on Eneba</p>
+                  <p className="text-sm font-medium text-foreground">Buy an EvixCard gift card on Kinguin</p>
                   <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
                     {orderTotalNum > 0 ? (
-                      <>Your cart total is <strong>€{orderTotal}</strong>. Tap the button below to open the EvixCard voucher on Eneba, then under <em>Value</em> pick any card amount that covers your total (options range from €5 up to €100). Press <strong>"Buy now"</strong> and check out on Eneba using whichever method you prefer (Visa, Mastercard, Apple Pay, Google Pay, and more).</>
+                      <>Your cart total is <strong>€{orderTotal}</strong>. Tap the button below to open the EvixCard EUR gift cards on Kinguin (sorted from lowest to highest value) and pick one that covers your total. Press <strong>"Add to cart"</strong>, then at checkout choose Apple Pay, Visa / Mastercard or Google Pay.</>
                     ) : (
-                      <>Tap the button below to open the EvixCard voucher on Eneba, then under <em>Value</em> pick any card amount that covers your cart total (options range from €5 up to €100). Press <strong>"Buy now"</strong> and check out with your preferred method.</>
+                      <>Tap the button below to open the EvixCard EUR gift cards on Kinguin (sorted from lowest to highest value) and pick one that covers your cart total. Press <strong>"Add to cart"</strong>, then at checkout choose Apple Pay, Visa / Mastercard or Google Pay.</>
                     )}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -204,7 +204,7 @@ const Rewarble = () => {
                   <Button type="button" variant="outline" size="sm" className="mt-2 text-xs"
                     onClick={() => window.open(REWARBLE_ENEBA_URL, '_blank')}>
                     <ExternalLink className="h-3 w-3 mr-1.5" />
-                    Open EvixCard on Eneba
+                    Open EvixCard on Kinguin
                   </Button>
                 </div>
               </div>
@@ -213,7 +213,7 @@ const Rewarble = () => {
                 <div>
                   <p className="text-sm font-medium text-foreground">Get your EvixCard code by email</p>
                   <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                    Eneba delivers the voucher instantly. Right after purchase, the EvixCard code is sent to the email you used at Eneba checkout (and also shown on your Eneba order page) — usually within a minute. Open it, copy the code{IS_REWARBLE ? <> (letters and numbers — <strong>not</strong> the Eneba order number)</> : <> (<strong>not</strong> the Eneba order number)</>}, come back to this page, and paste it into the field below.
+                    Right after payment, Kinguin emails you at the address used at checkout. Open that email and press <strong>"Claim here"</strong> to reveal your EvixCard code. Copy the code (<strong>not</strong> the Kinguin order number), come back to this page, and paste it into the field below.
                   </p>
                 </div>
               </div>
@@ -250,7 +250,7 @@ const Rewarble = () => {
                   </button>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed mt-2">
-                  Step-by-step: open the EvixCard voucher on Eneba → pick a Value that covers your total → tap "Buy now" and pay with your preferred method → receive your code by email → paste it here and confirm.
+                  Step-by-step: open EvixCard on Kinguin → pick a EUR card that covers your total → tap "Add to cart" → pay with Apple Pay, card or Google Pay → press "Claim here" in the Kinguin email → paste the code here and confirm.
                 </p>
               </div>
 
@@ -285,7 +285,7 @@ const Rewarble = () => {
             </div>
             <div className="px-5 py-3 border-t border-border">
               <p className="text-xs text-muted-foreground leading-relaxed">
-              Step-by-step: open the EvixCard voucher on Eneba → pick a Value that covers your total → tap "Buy now" and pay with your preferred method → receive your code by email → paste it here and confirm.
+              Step-by-step: open EvixCard on Kinguin → pick a EUR card that covers your total → tap "Add to cart" → pay with Apple Pay, card or Google Pay → press "Claim here" in the Kinguin email → paste the code here and confirm.
               </p>
             </div>
           </div>

@@ -145,9 +145,9 @@ const IdealPayment = () => {
             <div className="flex gap-3">
               <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#CC0066] text-white text-xs font-bold shrink-0 mt-0.5">1</span>
               <div>
-                <p className="text-sm font-medium text-foreground">Buy a EvixCard voucher on Eneba</p>
+                <p className="text-sm font-medium text-foreground">Buy an EvixCard gift card on Kinguin</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Under <em>Value</em> pick a card amount that covers your cart total, press <strong>Buy now</strong> and select <strong>iDEAL</strong> at Eneba checkout.
+                  Pick a EUR card that covers your cart total, press <strong>Add to cart</strong> and pay at Kinguin checkout. Then press <strong>Claim here</strong> in the Kinguin email to get your code.
                 </p>
                 <Button type="button" variant="outline" size="sm" className="mt-2 text-xs"
                   onClick={() => window.open(VOUCHER.enebaUrl, '_blank', 'noopener,noreferrer')}>
