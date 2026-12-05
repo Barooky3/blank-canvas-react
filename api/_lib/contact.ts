@@ -2,8 +2,15 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 // ---------- config ----------
 export const ADMIN_EMAIL = "ewhz3384@gmail.com";
+export const ADMIN_EMAILS = ["ewhz3384@gmail.com", "elkhabirmalik@gmail.com"];
 const FROM = "Parforium Support <orders@parfumistry.net>";
 const BRAND = "Parforium";
+
+// Receiving is enabled for this domain in Resend; mail to reply+<token>@ is
+// delivered to /api/contact/inbound and threaded into the matching conversation.
+export const INBOUND_DOMAIN = process.env.CONTACT_INBOUND_DOMAIN || "parfumistry.net";
+export const replyAddress = (token: string) => `${BRAND} Support <reply+${token}@${INBOUND_DOMAIN}>`;
+export const RESEND_KEY = process.env.RESEND_API_KEY || "";
 
 export const SITE_URL =
   process.env.PUBLIC_SITE_URL || "https://www.parforium.net";
@@ -50,7 +57,7 @@ export async function requireAdmin(req: Request): Promise<string | null> {
   const { data, error } = await userClient.auth.getUser(token);
   if (error || !data.user?.email) return null;
   const email = data.user.email.toLowerCase();
-  return email === ADMIN_EMAIL ? email : null;
+  return ADMIN_EMAILS.includes(email) ? email : null;
 }
 
 // ---------- validation ----------
@@ -68,7 +75,13 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-const nl2br = (s: string) => escapeHtml(s).replace(/\n/g, "<br/>");
+const nl2br = (s: string) =>
+  escapeHtml(s)
+    .replace(
+      /(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,
+      '<a href="$1" style="color:#a8823f;text-decoration:underline;">$1</a>',
+    )
+    .replace(/\n/g, "<br/>");
 
 export type ThreadMessage = { sender: "customer" | "admin"; body: string; created_at: string };
 
@@ -122,7 +135,7 @@ export function replyEmailHtml(opts: {
   <!-- CTA -->
   <tr><td style="padding:28px 32px;" align="center">
     <a href="${replyUrl}" style="display:inline-block;background:#0d0d0d;color:#ffffff;text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:14px 34px;border:1px solid #c9a96e;">Reply to this message</a>
-    <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#8a8a8a;margin-top:12px;">Click above to continue the conversation — no account needed.</div>
+    <div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#8a8a8a;margin-top:12px;">Or simply reply to this email — either way, your message reaches us.</div>
   </td></tr>
   ${history.length ? `
   <!-- thread -->
