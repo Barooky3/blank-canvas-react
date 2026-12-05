@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Inbox, MessagesSquare, Trash2, Send, ChevronLeft, Mail, RefreshCw, Loader2 } from 'lucide-react';
+import { Inbox, MessagesSquare, Trash2, Send, ChevronLeft, Mail, RefreshCw, Loader2, HelpCircle, Music2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +16,36 @@ import {
 
 const QK = ['admin', 'contact-conversations'] as const;
 
+const SITE_URL = 'https://www.parforium.net';
+const TIKTOK_URL = 'https://www.tiktok.com/@frag_nerdz';
+
+const QUICK_REPLIES = [
+  {
+    label: 'FAQ link',
+    icon: HelpCircle,
+    text: `You can find answers to the most common questions in our FAQ: ${SITE_URL}/faq`,
+  },
+  {
+    label: 'TikTok link',
+    icon: Music2,
+    text: `Follow us on TikTok for new drops and reviews: ${TIKTOK_URL}`,
+  },
+];
+
+const URL_RE = /(https?:\/\/[^\s]+[^\s.,;:!?)])/g;
+
+function linkify(text: string, className: string): ReactNode[] {
+  return text.split(URL_RE).map((part, i) =>
+    i % 2 === 1 ? (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" className={`${className} break-all`}>
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -24,6 +54,23 @@ export function ContactMessagesAdmin() {
   const { toast } = useToast();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [reply, setReply] = useState('');
+  const replyRef = useRef<HTMLTextAreaElement>(null);
+
+  const insertQuick = (text: string) => {
+    const el = replyRef.current;
+    const start = el?.selectionStart ?? reply.length;
+    const end = el?.selectionEnd ?? reply.length;
+    const before = reply.slice(0, start);
+    const after = reply.slice(end);
+    const pad = before && !/\s$/.test(before) ? '\n\n' : '';
+    const next = `${before}${pad}${text}${after}`;
+    setReply(next);
+    requestAnimationFrame(() => {
+      const pos = before.length + pad.length + text.length;
+      el?.focus();
+      el?.setSelectionRange(pos, pos);
+    });
+  };
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
     queryKey: QK,
@@ -129,7 +176,7 @@ export function ContactMessagesAdmin() {
                   <div className={`text-[10px] uppercase tracking-[0.15em] mb-1 ${mine ? 'text-background/60' : 'text-muted-foreground'}`}>
                     {mine ? 'You' : selected.customer_name} · {fmt(m.created_at)}
                   </div>
-                  {m.body}
+                  {linkify(m.body, mine ? 'underline text-background' : 'underline text-foreground')}
                 </div>
               </div>
             );
@@ -144,7 +191,24 @@ export function ContactMessagesAdmin() {
             if (body) send.mutate({ id: selected.id, body });
           }}
         >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">Quick insert</span>
+            {QUICK_REPLIES.map((q) => (
+              <Button
+                key={q.label}
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-none gap-1.5 text-xs h-8"
+                onClick={() => insertQuick(q.text)}
+              >
+                <q.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {q.label}
+              </Button>
+            ))}
+          </div>
           <Textarea
+            ref={replyRef}
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             placeholder={`Write your reply to ${selected.customer_name}…`}
@@ -153,7 +217,7 @@ export function ContactMessagesAdmin() {
           />
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs text-muted-foreground flex items-center gap-1">
-              <Mail className="h-3 w-3" /> Sends a branded email to {selected.customer_email} with a reply button.
+              <Mail className="h-3 w-3" /> Emails {selected.customer_email}. They can reply to the email or use the button.
             </p>
             <Button type="submit" disabled={!reply.trim() || send.isPending} className="rounded-none gap-2 uppercase tracking-wider text-xs">
               {send.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
