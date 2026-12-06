@@ -1,5 +1,5 @@
 import {
-  adminDb, json, preflight, requireAdmin, clean, sendEmail, replyEmailHtml, SITE_URL, type ThreadMessage,
+  adminDb, json, preflight, requireAdmin, clean, sendEmail, replyEmailHtml, replyAddress, SITE_URL, type ThreadMessage,
 } from "../_lib/contact.js";
 
 // Admin-only. Bearer = Supabase access token of ewhz3384@gmail.com.
@@ -99,6 +99,7 @@ async function handler(req: Request): Promise<Response> {
       const mail = await sendEmail({
         to: convo.customer_email,
         subject: `Re: ${convo.subject || "Your message to Parforium"}`,
+        replyTo: replyAddress(convo.reply_token),
         html: replyEmailHtml({
           customerName: convo.customer_name,
           subject: convo.subject,

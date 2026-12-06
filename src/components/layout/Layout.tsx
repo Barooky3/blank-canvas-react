@@ -24,6 +24,9 @@ const lazyWithReload = <T extends ComponentType<unknown>>(loader: () => Promise<
     })
   );
 
+// Bottom-left "someone just ordered" popups. Set to true to re-enable.
+const SHOW_SOCIAL_PROOF_POPUP = false;
+
 // Lazy-load non-critical widgets to reduce initial main-thread work
 const SocialProofPopup = lazyWithReload(() => import('@/components/SocialProofPopup').then(m => ({ default: m.SocialProofPopup })));
 const VisitorTracker = lazyWithReload(() => import('@/components/VisitorTracker').then(m => ({ default: m.VisitorTracker })));
@@ -61,7 +64,7 @@ export const Layout = ({ children }: LayoutProps) => {
       <CartDrawer />
       {showDeferred && (
         <Suspense fallback={null}>
-          <SocialProofPopup />
+          {SHOW_SOCIAL_PROOF_POPUP && <SocialProofPopup />}
           <VisitorTracker />
           <RejectionNotificationPopup />
           <BannedUserPopup />
