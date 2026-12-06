@@ -3,6 +3,8 @@ import { PromoBanner } from './PromoBanner';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
+import { Snowfall } from '@/components/Snowfall';
+import { CHRISTMAS_THEME } from '@/config/seasonal';
 
 const isDynamicImportError = (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error || '');
@@ -42,6 +44,13 @@ export const Layout = ({ children }: LayoutProps) => {
   const [showDeferred, setShowDeferred] = useState(false);
 
   useEffect(() => {
+    if (CHRISTMAS_THEME) {
+      document.documentElement.dataset.theme = 'christmas';
+      return () => { delete document.documentElement.dataset.theme; };
+    }
+  }, []);
+
+  useEffect(() => {
     // Defer non-critical widgets until after initial render + idle time
     // requestIdleCallback is not supported in Safari/iOS — fallback to setTimeout
     if (typeof requestIdleCallback === 'function') {
@@ -62,6 +71,7 @@ export const Layout = ({ children }: LayoutProps) => {
       </main>
       <Footer />
       <CartDrawer />
+      {CHRISTMAS_THEME && showDeferred && <Snowfall />}
       {showDeferred && (
         <Suspense fallback={null}>
           {SHOW_SOCIAL_PROOF_POPUP && <SocialProofPopup />}

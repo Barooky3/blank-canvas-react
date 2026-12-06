@@ -1,0 +1,109 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Search, Snowflake } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { ProductCard } from '@/components/product';
+import { getProductById } from '@/data/products';
+import { WINTER_FRAGRANCE_IDS } from '@/config/seasonal';
+import type { Product } from '@/types/product';
+
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'men', label: 'For Him' },
+  { id: 'women', label: 'For Her' },
+  { id: 'unisex', label: 'Unisex' },
+] as const;
+
+type FilterId = (typeof FILTERS)[number]['id'];
+
+const winterProducts = WINTER_FRAGRANCE_IDS
+  .map((id) => getProductById(id))
+  .filter((p): p is Product => Boolean(p));
+
+const ChristmasMarket = () => {
+  const [filter, setFilter] = useState<FilterId>('all');
+  const [query, setQuery] = useState('');
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return winterProducts.filter((p) => {
+      if (filter !== 'all' && p.category !== filter) return false;
+      if (!q) return true;
+      return p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q);
+    });
+  }, [filter, query]);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <section className="festive-hero relative overflow-hidden py-14 md:py-20">
+        <div className="container relative z-10 flex flex-col items-center text-center">
+          <Link
+            to="/"
+            className="mb-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-festive-foreground/70 hover:text-festive-foreground transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to home
+          </Link>
+          <p className="flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-[0.3em] text-festive-gold">
+            <Snowflake className="h-4 w-4" aria-hidden="true" />
+            Winter Collection
+            <Snowflake className="h-4 w-4" aria-hidden="true" />
+          </p>
+          <h1 className="mt-3 font-display text-4xl md:text-6xl text-festive-foreground text-balance">
+            Christmas Market
+          </h1>
+          <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-festive-foreground/80 text-pretty">
+            Warm, spicy, sweet and smoky scents made for cold nights, festive dinners and gift giving.
+            {' '}
+            {winterProducts.length} fragrances hand-picked for winter.
+          </p>
+        </div>
+      </section>
+
+      <section className="container py-8 md:py-12">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFilter(f.id)}
+                aria-pressed={filter === f.id}
+                className={`h-9 px-4 text-[11px] uppercase tracking-[0.15em] border transition-colors ${
+                  filter === f.id
+                    ? 'bg-festive text-festive-foreground border-festive'
+                    : 'bg-background text-foreground border-border hover:border-festive'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <div className="relative w-full sm:w-64">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input
+              type="search"
+              aria-label="Search the Christmas Market"
+              placeholder="Search winter scents..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="h-10 rounded-none pl-10 text-sm"
+            />
+          </div>
+        </div>
+
+        {visible.length > 0 ? (
+          <div className="grid grid-cols-2 gap-2 md:gap-5 lg:grid-cols-5">
+            {visible.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="py-12 text-center text-muted-foreground">No winter fragrances match your search.</p>
+        )}
+      </section>
+    </div>
+  );
+};
+
+export default ChristmasMarket;
