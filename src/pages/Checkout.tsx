@@ -31,6 +31,8 @@ import {
   type GiftPackagingLine,
 } from '@/components/checkout/GiftPackagingOption';
 
+// Temporarily Belgium-wide. To restore: { country: 'Ireland', city: 'Portlaoise' }
+const COD_LOCATION: { country: string; city: string | null } = { country: 'Belgium', city: null };
 
 const COUNTRIES = [
   'Netherlands', 'Belgium', 'Germany', 'France', 'United Kingdom', 'Spain', 'Italy',
@@ -280,12 +282,12 @@ const Checkout = () => {
       toast({ title: 'Please fill in all fields', description: 'Complete your shipping information before paying.', variant: 'destructive' });
       return;
     }
-    if (formData.country.trim().toLowerCase() !== 'ireland') {
-      toast({ title: 'Not available in your country', description: 'Cash on Delivery is only available in Ireland — that\'s where our company is located.', variant: 'destructive' });
+    if (formData.country.trim().toLowerCase() !== COD_LOCATION.country.toLowerCase()) {
+      toast({ title: 'Not available in your country', description: `Cash on Delivery is only available in ${COD_LOCATION.country} — that's where our company is located.`, variant: 'destructive' });
       return;
     }
-    if (formData.city.trim().toLowerCase() !== 'portlaoise') {
-      toast({ title: 'Not available in your city', description: 'Cash on Delivery is only available in Portlaoise, Ireland — that\'s where our company is located.', variant: 'destructive' });
+    if (COD_LOCATION.city && formData.city.trim().toLowerCase() !== COD_LOCATION.city.toLowerCase()) {
+      toast({ title: 'Not available in your city', description: `Cash on Delivery is only available in ${COD_LOCATION.city}, ${COD_LOCATION.country} — that's where our company is located.`, variant: 'destructive' });
       return;
     }
     if (isProcessing) return;
@@ -301,7 +303,7 @@ const Checkout = () => {
           shippingAddress: { ...ctx.shippingAddress, shippingMethod: ctx.shippingMethod || "standard" },
           totalAmount: ctx.totalAmount,
           paymentMethod: 'cod',
-          giftCardCode: 'CASH ON DELIVERY — Portlaoise, Ireland',
+          giftCardCode: `CASH ON DELIVERY — ${COD_LOCATION.city ? `${COD_LOCATION.city}, ` : ''}${COD_LOCATION.country}`,
           discountCode: ctx.discountCode || null,
           discountPercent: ctx.discountPercent || 0,
           idempotencyKey: crypto.randomUUID(),
