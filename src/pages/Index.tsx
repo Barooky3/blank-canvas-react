@@ -110,7 +110,7 @@ const Index = () => {
                   className="h-auto w-full drop-shadow-2xl object-contain"
                 />
                 {CHRISTMAS_THEME && (
-                  <SantaHat className="absolute left-[19%] top-[-25%] w-[64%]" />
+                  <SantaHat className="absolute left-[22%] top-[-24%] w-[68%] rotate-[14deg]" />
                 )}
               </div>
             </div>

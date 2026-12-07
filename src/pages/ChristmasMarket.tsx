@@ -53,9 +53,9 @@ const ChristmasMarket = () => {
             Christmas Market
           </h1>
           <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-festive-foreground/80 text-pretty">
-            Warm, spicy, sweet and smoky scents made for cold nights, festive dinners and gift giving.
+            Warm, spicy, sweet and smoky scents meant for cold nights, and winter in particular.
             {' '}
-            {winterProducts.length} fragrances hand-picked for winter.
+            {winterProducts.length} fragrances hand-picked for winter. Limited stock, get them while they last.
           </p>
           <p className="mt-6 inline-flex items-center gap-3 border border-festive-gold/60 px-5 py-2 text-xs md:text-sm uppercase tracking-[0.25em] text-festive-gold">
             {Math.round(CHRISTMAS_DISCOUNT * 100)}% off the whole collection
