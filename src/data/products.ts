@@ -1,4 +1,5 @@
 import { Product } from '@/types/product';
+import { getActiveChristmasExclusive } from './christmasExclusives';
 import laytonImage from '@/assets/products/layton.png';
 import althairLifestyle from '@/assets/products/althair-lifestyle.png';
 import laytonLifestyle from '@/assets/products/layton-lifestyle.png';
@@ -1049,40 +1050,6 @@ export const products: Product[] = [
     affiliateUrl: '/product/layton',
     inStock: true,
     featured: true,
-    variants: [
-      { ml: 75, price: 41.99, inStock: true },
-      { ml: 125, price: 49.99, inStock: true },
-    ],
-  },
-  {
-    id: 'oajan',
-    addedAt: '2026-12-07',
-    name: 'Oajan',
-    brand: 'Parfums de Marly',
-    price: 41.99,
-    category: 'unisex',
-    description: 'A warm oriental gourmand that opens with a seductive blend of honey and cinnamon, evolves into a heart of amber and labdanum, and settles into the soft warmth of vanilla and tonka bean.',
-    scentNotes: {
-      top: ['Honey', 'Cinnamon', 'Osmanthus'],
-      heart: ['Amber', 'Labdanum', 'Benzoin'],
-      base: ['Vanilla', 'Tonka Bean', 'Patchouli'],
-    },
-    scentNoteImages: {
-      'Honey': '/scent-notes/honey.png',
-      'Cinnamon': '/scent-notes/cinnamon.png',
-      'Osmanthus': '/scent-notes/osmanthus.png',
-      'Amber': '/scent-notes/amber.png',
-      'Labdanum': '/scent-notes/labdanum.png',
-      'Benzoin': '/scent-notes/benzoin.png',
-      'Vanilla': '/scent-notes/vanilla.png',
-      'Tonka Bean': '/scent-notes/tonka-bean.png',
-      'Patchouli': '/scent-notes/patchouli.png',
-    },
-    accentColor: '#B5651D',
-    image: '/product-images/oajan.png',
-    additionalImages: ['/product-images/oajan-notes.png'],
-    affiliateUrl: '/product/oajan',
-    inStock: true,
     variants: [
       { ml: 75, price: 41.99, inStock: true },
       { ml: 125, price: 49.99, inStock: true },
@@ -2671,7 +2638,7 @@ export const products: Product[] = [
 
 
 export const getProductById = (id: string): Product | undefined => {
-  return products.find(product => product.id === id);
+  return products.find(product => product.id === id) ?? getActiveChristmasExclusive(id);
 };
 
 export const getProductsByCategory = (category: string): Product[] => {

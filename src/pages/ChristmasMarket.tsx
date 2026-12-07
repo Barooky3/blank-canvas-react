@@ -4,6 +4,7 @@ import { ArrowLeft, Search, Snowflake } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ProductCard } from '@/components/product';
 import { getProductById } from '@/data/products';
+import { getActiveChristmasExclusives } from '@/data/christmasExclusives';
 import { CHRISTMAS_DISCOUNT, WINTER_FRAGRANCE_IDS } from '@/config/seasonal';
 import type { Product } from '@/types/product';
 
@@ -19,6 +20,8 @@ type FilterId = (typeof FILTERS)[number]['id'];
 const winterProducts = WINTER_FRAGRANCE_IDS
   .map((id) => getProductById(id))
   .filter((p): p is Product => Boolean(p));
+
+const exclusiveProducts = getActiveChristmasExclusives();
 
 const ChristmasMarket = () => {
   const [filter, setFilter] = useState<FilterId>('all');
@@ -63,7 +66,33 @@ const ChristmasMarket = () => {
         </div>
       </section>
 
+      {exclusiveProducts.length > 0 && (
+        <section aria-labelledby="exclusives-heading" className="container pt-10 md:pt-14">
+          <div className="border border-festive-gold/50 p-4 md:p-8">
+            <div className="mb-6 flex flex-col items-center gap-2 text-center">
+              <p className="flex items-center gap-2 text-[10px] md:text-xs uppercase tracking-[0.3em] text-festive-gold">
+                <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                Only here, only this season
+                <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+              </p>
+              <h2 id="exclusives-heading" className="font-display text-2xl md:text-4xl text-foreground text-balance">
+                Christmas Market Exclusives
+              </h2>
+              <p className="max-w-lg text-sm leading-relaxed text-muted-foreground text-pretty">
+                Four fragrances you won&apos;t find anywhere else on the site. They leave when the market closes.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 md:gap-5 lg:grid-cols-4">
+              {exclusiveProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="container py-8 md:py-12">
+        <h2 className="mb-6 font-display text-2xl md:text-3xl text-foreground">The Winter Collection</h2>
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
             {FILTERS.map((f) => (

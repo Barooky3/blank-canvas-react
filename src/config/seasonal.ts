@@ -5,12 +5,16 @@ export const CHRISTMAS_THEME = true;
 export const CHRISTMAS_DISCOUNT = 0.1;
 
 export const isChristmasDiscounted = (productId: string) =>
-  CHRISTMAS_THEME && CHRISTMAS_DISCOUNT > 0 && WINTER_FRAGRANCE_ID_SET.has(productId);
+  CHRISTMAS_THEME &&
+  CHRISTMAS_DISCOUNT > 0 &&
+  (WINTER_FRAGRANCE_ID_SET.has(productId) || CHRISTMAS_EXCLUSIVE_ID_LIST.includes(productId));
+
+// Must match the ids in src/data/christmasExclusives.ts (kept here to avoid a circular import).
+const CHRISTMAS_EXCLUSIVE_ID_LIST = ['oajan', 'angels-share-paradis', 'by-the-fireplace', 'bad-boy-extreme'];
 
 // Fragrances shown in the Christmas Market collection: warm, spicy, sweet,
 // ambery, tobacco and gourmand scents that perform best in cold weather.
 export const WINTER_FRAGRANCE_IDS = [
-  'oajan',
   'tom-ford-tobacco-vanille',
   'khamrah-parfum',
   'khamrah-qahwa',
