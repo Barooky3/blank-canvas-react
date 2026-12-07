@@ -20,6 +20,16 @@ import { getFragrances } from '@/data/products';
 import { useBannedStatus } from '@/hooks/useBannedStatus';
 import { useAuth } from '@/contexts/AuthContext';
 import { VOUCHER } from '@/config/voucher';
+import { CHRISTMAS_THEME } from '@/config/seasonal';
+import {
+  GiftPackagingOption,
+  GIFT_PACKAGING_FEE,
+  DEFAULT_GIFT_PACKAGING,
+  describeGiftPackaging,
+  getWrappedLines,
+  type GiftPackagingState,
+  type GiftPackagingLine,
+} from '@/components/checkout/GiftPackagingOption';
 
 
 const COUNTRIES = [
@@ -120,6 +130,12 @@ const Checkout = () => {
     return (saved === 'express' ? 'express' : 'standard') as ShippingMethod;
   });
   useEffect(() => { sessionStorage.setItem('checkoutShippingMethod', shippingMethod); }, [shippingMethod]);
+  const [giftPackaging, setGiftPackaging] = useState<GiftPackagingState>(() => {
+    const saved = sessionStorage.getItem('checkoutGiftPackaging');
+    if (saved) { try { return { ...DEFAULT_GIFT_PACKAGING, ...JSON.parse(saved) }; } catch {} }
+    return DEFAULT_GIFT_PACKAGING;
+  });
+  useEffect(() => { sessionStorage.setItem('checkoutGiftPackaging', JSON.stringify(giftPackaging)); }, [giftPackaging]);
 
   const sampleOptions = getFragrances();
 
@@ -186,8 +202,18 @@ const Checkout = () => {
   const appliedDiscountRef = useRef(appliedDiscount);
   appliedDiscountRef.current = appliedDiscount;
 
+  const giftLines: GiftPackagingLine[] = items.map((item) => ({
+    key: item.selectedMl ? `${item.product.id}-${item.selectedMl}` : item.product.id,
+    name: item.product.name,
+    image: item.product.bundleImages?.[1] || item.product.image,
+    quantity: item.quantity,
+    selectedMl: item.selectedMl,
+  }));
+  const giftPackagingActive = CHRISTMAS_THEME && getWrappedLines(giftLines, giftPackaging).length > 0;
+  const giftPackagingCost = giftPackagingActive ? GIFT_PACKAGING_FEE : 0;
+
   const shippingCost = formData.country ? getShippingCost(formData.country, shippingMethod) : 0;
-  const currentTotal = (appliedDiscount ? totalPrice * (1 - appliedDiscount.percent / 100) : totalPrice) + shippingCost;
+  const currentTotal = (appliedDiscount ? totalPrice * (1 - appliedDiscount.percent / 100) : totalPrice) + shippingCost + giftPackagingCost;
 
   const buildOrderContext = () => {
     const fd = formDataRef.current;
@@ -209,7 +235,19 @@ const Checkout = () => {
         affiliateUrl: '',
       });
     }
-    const finalTotal = (appliedDiscountRef.current ? totalPrice * (1 - appliedDiscountRef.current.percent / 100) : totalPrice) + getShippingCost(fd.country, shippingMethod);
+    const giftDescription = giftPackagingActive ? describeGiftPackaging(giftLines, giftPackaging) : null;
+    if (giftDescription) {
+      cartItems.push({
+        name: giftDescription,
+        brand: 'Parforium',
+        image: '',
+        price: GIFT_PACKAGING_FEE,
+        quantity: 1,
+        selectedMl: undefined,
+        affiliateUrl: '',
+      });
+    }
+    const finalTotal = (appliedDiscountRef.current ? totalPrice * (1 - appliedDiscountRef.current.percent / 100) : totalPrice) + getShippingCost(fd.country, shippingMethod) + giftPackagingCost;
     const ctxPayload = JSON.stringify({
       cartItems, email: fd.email,
       customerName: `${fd.firstName} ${fd.lastName}`,
@@ -219,6 +257,9 @@ const Checkout = () => {
       discountPercent: appliedDiscountRef.current?.percent || 0,
       shippingMethod,
       shippingCost: getShippingCost(fd.country, shippingMethod),
+      giftPackaging: giftDescription
+        ? { fee: GIFT_PACKAGING_FEE, mode: giftPackaging.mode, description: giftDescription }
+        : null,
     });
     sessionStorage.setItem('checkoutOrderContext', ctxPayload);
     try { localStorage.setItem('checkoutOrderContext', ctxPayload); } catch {}
@@ -272,6 +313,7 @@ const Checkout = () => {
       try { localStorage.removeItem('checkoutOrderContext'); } catch {}
       sessionStorage.removeItem('checkoutFormData');
       sessionStorage.removeItem('checkoutFreeSample');
+      sessionStorage.removeItem('checkoutGiftPackaging');
       setFreeSample(null);
       const orderNum = data?.orderNumber ? `&order=${data.orderNumber}` : '';
       navigate(`/checkout?completed=cod${orderNum}`);
@@ -593,6 +635,15 @@ const Checkout = () => {
           </div>
 
 
+          {CHRISTMAS_THEME && (
+            <GiftPackagingOption
+              lines={giftLines}
+              value={giftPackaging}
+              onChange={setGiftPackaging}
+              formatPrice={formatPrice}
+            />
+          )}
+
           {/* Discount code inline */}
           <div className="flex gap-2 mt-4 pt-3 border-t border-border">
             <Input
@@ -625,6 +676,12 @@ const Checkout = () => {
               <div className="flex justify-between text-xs">
                 <span className="text-accent font-medium">Code: {appliedDiscount.code} ({appliedDiscount.percent}%)</span>
                 <span className="text-accent font-medium">-{formatPrice(totalPrice * appliedDiscount.percent / 100)}</span>
+              </div>
+            )}
+            {giftPackagingActive && (
+              <div className="flex justify-between text-xs">
+                <span className="text-muted-foreground">Christmas gift packaging</span>
+                <span className="text-foreground">{formatPrice(GIFT_PACKAGING_FEE)}</span>
               </div>
             )}
             <div className="flex justify-between text-xs">
