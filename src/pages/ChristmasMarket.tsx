@@ -85,7 +85,7 @@ const ChristmasMarket = () => {
   </div>
   <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
               {exclusiveProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} christmasMarket />
               ))}
             </div>
           </div>
@@ -130,7 +130,7 @@ const ChristmasMarket = () => {
         {visible.length > 0 ? (
           <div className="grid grid-cols-2 gap-2 md:gap-5 lg:grid-cols-5">
             {visible.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} christmasMarket />
             ))}
           </div>
         ) : (

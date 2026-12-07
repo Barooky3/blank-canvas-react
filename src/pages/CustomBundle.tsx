@@ -124,7 +124,7 @@ const CustomBundle = () => {
     const all = getFragrances()
       .filter(p => p.variants && p.variants.length > 0)
       .map(applyStockOverride)
-      .map(applyPriceOverride);
+      .map((p) => applyPriceOverride(p));
     const designers = all.filter(p => DESIGNER_BRANDS.includes(p.brand));
     const others = all.filter(p => !DESIGNER_BRANDS.includes(p.brand));
     return [...shuffleArray(designers, SESSION_SEED), ...shuffleArray(others, SESSION_SEED + 1)];

@@ -173,7 +173,7 @@ export default function BancontactPanel({ userEmail }: Props) {
 
   // Hydrate price overrides so catalog reflects live prices
   useEffect(() => { fetchAllProductPriceOverrides(); }, []);
-  const catalog = useMemo(() => CATALOG.map(applyPriceOverride), []);
+  const catalog = useMemo(() => CATALOG.map((p) => applyPriceOverride(p)), []);
 
   const itemsSubtotal = useMemo(
     () => customItems.reduce((s, it) => s + (Number(it.price) || 0) * Math.max(1, Math.floor(Number(it.quantity) || 1)), 0),
