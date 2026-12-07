@@ -286,18 +286,30 @@ const Index = () => {
             </p>
           )}
           
-          <div className="text-center mt-10">
-            <Button 
-              size="lg" 
-              className="h-12 px-10 text-[11px] font-medium tracking-[0.12em] uppercase rounded-none bg-accent text-accent-foreground hover:bg-accent/90 active:scale-[0.98] transition-all"
-              asChild
-            >
-              <Link to="/shop">
-                {t('home.viewAllProducts')}
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </Button>
-          </div>
+  <div className="mt-10 flex flex-col items-center gap-3">
+  <Button
+  size="lg"
+  className="h-12 px-10 text-[11px] font-medium tracking-[0.12em] uppercase rounded-none bg-accent text-accent-foreground hover:bg-accent/90 active:scale-[0.98] transition-all"
+  asChild
+  >
+  <Link to="/shop">
+  {t('home.viewAllProducts')}
+  <ArrowRight className="h-4 w-4 ml-2" />
+  </Link>
+  </Button>
+  {CHRISTMAS_THEME && (
+  <Button
+  size="lg"
+  className="h-12 px-10 text-[11px] font-medium tracking-[0.12em] uppercase bg-festive text-festive-foreground border border-festive-gold/60 hover:bg-festive/90 rounded-none active:scale-[0.98] transition-all"
+  asChild
+  >
+  <Link to="/christmas-market">
+  <Snowflake className="h-4 w-4 mr-2 text-festive-gold" aria-hidden="true" />
+  Christmas Market
+  </Link>
+  </Button>
+  )}
+  </div>
         </div>
       </section>
 
