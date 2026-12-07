@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 const MUTE_STORAGE_KEY = 'parforium-music-muted';
-const MUSIC_SRC = '/audio/christmas-music.mp3';
+const MUSIC_SRC = '/audio/christmas-music-2.mp3';
 const VOLUME = 0.35;
 
 export const BackgroundMusic = () => {
