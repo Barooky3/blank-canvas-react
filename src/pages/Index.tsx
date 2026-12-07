@@ -1,6 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, HelpCircle, Search, Snowflake, Sparkles } from 'lucide-react';
 import { CHRISTMAS_THEME } from '@/config/seasonal';
+import { SantaHat } from '@/components/SantaHat';
+import { ChristmasCountdown } from '@/components/home/ChristmasCountdown';
 import { useState } from 'react';
 import { lazy, Suspense } from 'react';
 import { Input } from '@/components/ui/input';
@@ -98,14 +100,19 @@ const Index = () => {
                   background: 'radial-gradient(circle at 50% 50%, hsl(345 50% 50% / 0.6), transparent 60%)'
                 }}
               />
-              <img 
-                src={logo} 
-                alt="Parforium" 
-                width={448}
-                height={492}
-                fetchPriority="high"
-                className="h-auto w-[150px] md:w-[180px] lg:w-[210px] mx-auto relative z-10 drop-shadow-2xl object-contain"
-              />
+              <div className="relative z-10 mx-auto w-[150px] md:w-[180px] lg:w-[210px]">
+                <img 
+                  src={logo} 
+                  alt="Parforium" 
+                  width={448}
+                  height={492}
+                  fetchPriority="high"
+                  className="h-auto w-full drop-shadow-2xl object-contain"
+                />
+                {CHRISTMAS_THEME && (
+                  <SantaHat className="absolute left-[21%] top-[-18%] w-[52%] -rotate-[14deg] drop-shadow-lg" />
+                )}
+              </div>
             </div>
             
             {/* Tagline */}
@@ -136,16 +143,21 @@ const Index = () => {
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
               {CHRISTMAS_THEME && (
-                <Button
-                  size="lg"
-                  className="h-12 px-10 text-[11px] font-medium tracking-[0.15em] uppercase bg-festive text-festive-foreground border border-festive-gold/60 hover:bg-festive/90 rounded-none active:scale-[0.98] transition-all"
-                  asChild
-                >
-                  <Link to="/christmas-market">
-                    <Snowflake className="h-4 w-4 mr-2 text-festive-gold" aria-hidden="true" />
-                    Christmas Market
-                  </Link>
-                </Button>
+                <div className="flex flex-col sm:relative">
+                  <Button
+                    size="lg"
+                    className="h-12 px-10 text-[11px] font-medium tracking-[0.15em] uppercase bg-festive text-festive-foreground border border-festive-gold/60 hover:bg-festive/90 rounded-none active:scale-[0.98] transition-all"
+                    asChild
+                  >
+                    <Link to="/christmas-market">
+                      <Snowflake className="h-4 w-4 mr-2 text-festive-gold" aria-hidden="true" />
+                      Christmas Market
+                    </Link>
+                  </Button>
+                  <div className="sm:absolute sm:inset-x-0 sm:top-full">
+                    <ChristmasCountdown />
+                  </div>
+                </div>
               )}
               <Button 
                 variant="outline" 
