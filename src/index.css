@@ -83,8 +83,7 @@
   position: absolute;
   top: -12px;
   border-radius: 9999px;
-  background: hsl(0 0% 100%);
-  box-shadow: 0 0 6px hsl(0 0% 100% / 0.6);
+  background: radial-gradient(circle, hsl(0 0% 100%) 0 45%, hsl(0 0% 100% / 0.5) 60%, transparent 72%);
   animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -96,7 +95,11 @@
   100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 640px) {
+  .snowflake:nth-child(2n) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
 }
 

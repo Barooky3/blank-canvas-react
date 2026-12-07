@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Search, Snowflake } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ProductCard } from '@/components/product';
+import { WomenStockNotice } from '@/components/WomenStockNotice';
 import { getProductById } from '@/data/products';
 import { getActiveChristmasExclusives } from '@/data/christmasExclusives';
 import { CHRISTMAS_DISCOUNT, WINTER_FRAGRANCE_IDS } from '@/config/seasonal';
@@ -123,6 +124,8 @@ const ChristmasMarket = () => {
             />
           </div>
         </div>
+
+        {filter === 'women' && <WomenStockNotice className="mb-6" />}
 
         {visible.length > 0 ? (
           <div className="grid grid-cols-2 gap-2 md:gap-5 lg:grid-cols-5">

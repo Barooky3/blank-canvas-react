@@ -78,7 +78,7 @@ export const GiftPackagingOption = ({ lines, value, onChange, formatPrice }: Gif
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-foreground">Christmas gift packaging</p>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            Packed in a festive Christmas box with ribbon, ready to give.
+            Optional Christmas packaging if this is a gift for someone else.
           </p>
         </div>
         <span className="text-sm font-semibold text-foreground">+{formatPrice(GIFT_PACKAGING_FEE)}</span>
