@@ -1,6 +1,12 @@
 // Toggle the site-wide Christmas theme (festive red accent, snowfall, hero "Christmas Market" button).
 export const CHRISTMAS_THEME = true;
 
+// Discount applied to every Christmas Market fragrance while the theme is on (0.1 = 10% off).
+export const CHRISTMAS_DISCOUNT = 0.1;
+
+export const isChristmasDiscounted = (productId: string) =>
+  CHRISTMAS_THEME && CHRISTMAS_DISCOUNT > 0 && WINTER_FRAGRANCE_ID_SET.has(productId);
+
 // Fragrances shown in the Christmas Market collection: warm, spicy, sweet,
 // ambery, tobacco and gourmand scents that perform best in cold weather.
 export const WINTER_FRAGRANCE_IDS = [
@@ -41,3 +47,5 @@ export const WINTER_FRAGRANCE_IDS = [
   'amore-caffe',
   'black-opium',
 ];
+
+const WINTER_FRAGRANCE_ID_SET = new Set(WINTER_FRAGRANCE_IDS);

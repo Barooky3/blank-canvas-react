@@ -4,7 +4,7 @@ import { ArrowLeft, Search, Snowflake } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ProductCard } from '@/components/product';
 import { getProductById } from '@/data/products';
-import { WINTER_FRAGRANCE_IDS } from '@/config/seasonal';
+import { CHRISTMAS_DISCOUNT, WINTER_FRAGRANCE_IDS } from '@/config/seasonal';
 import type { Product } from '@/types/product';
 
 const FILTERS = [
@@ -56,6 +56,9 @@ const ChristmasMarket = () => {
             Warm, spicy, sweet and smoky scents made for cold nights, festive dinners and gift giving.
             {' '}
             {winterProducts.length} fragrances hand-picked for winter.
+          </p>
+          <p className="mt-6 inline-flex items-center gap-3 border border-festive-gold/60 px-5 py-2 text-xs md:text-sm uppercase tracking-[0.25em] text-festive-gold">
+            {Math.round(CHRISTMAS_DISCOUNT * 100)}% off the whole collection
           </p>
         </div>
       </section>
