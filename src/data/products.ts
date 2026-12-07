@@ -1,4 +1,5 @@
 import { Product } from '@/types/product';
+import { getActiveChristmasExclusive } from './christmasExclusives';
 import laytonImage from '@/assets/products/layton.png';
 import althairLifestyle from '@/assets/products/althair-lifestyle.png';
 import laytonLifestyle from '@/assets/products/layton-lifestyle.png';
@@ -2637,7 +2638,7 @@ export const products: Product[] = [
 
 
 export const getProductById = (id: string): Product | undefined => {
-  return products.find(product => product.id === id);
+  return products.find(product => product.id === id) ?? getActiveChristmasExclusive(id);
 };
 
 export const getProductsByCategory = (category: string): Product[] => {

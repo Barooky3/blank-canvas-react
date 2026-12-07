@@ -3,6 +3,10 @@ import { PromoBanner } from './PromoBanner';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
+import { Snowfall } from '@/components/Snowfall';
+import { CHRISTMAS_THEME } from '@/config/seasonal';
+import { BackgroundMusic } from '@/components/BackgroundMusic';
+import { useLocation } from 'react-router-dom';
 
 const isDynamicImportError = (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error || '');
@@ -40,6 +44,14 @@ interface LayoutProps {
 
 export const Layout = ({ children }: LayoutProps) => {
   const [showDeferred, setShowDeferred] = useState(false);
+  const isAdminRoute = useLocation().pathname.startsWith('/admin');
+
+  useEffect(() => {
+    if (CHRISTMAS_THEME) {
+      document.documentElement.dataset.theme = 'christmas';
+      return () => { delete document.documentElement.dataset.theme; };
+    }
+  }, []);
 
   useEffect(() => {
     // Defer non-critical widgets until after initial render + idle time
@@ -62,6 +74,8 @@ export const Layout = ({ children }: LayoutProps) => {
       </main>
       <Footer />
       <CartDrawer />
+      {CHRISTMAS_THEME && showDeferred && <Snowfall />}
+      {!isAdminRoute && <BackgroundMusic />}
       {showDeferred && (
         <Suspense fallback={null}>
           {SHOW_SOCIAL_PROOF_POPUP && <SocialProofPopup />}

@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { ProductCard } from '@/components/product';
+import { WomenStockNotice } from '@/components/WomenStockNotice';
 import { products } from '@/data/products';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -223,6 +224,9 @@ const Shop = () => {
               </div>
             </aside>
             <div className="flex-1">
+              {(category === 'women' || selectedCategories.includes('women')) && (
+                <WomenStockNotice className="mb-6" />
+              )}
               {filteredProducts.length === 0 ? (
                 <div className="text-center py-20">
                   <p className="text-muted-foreground mb-6">{t('shop.noMatch')}</p>

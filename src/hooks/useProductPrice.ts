@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Product, ProductVariant } from '@/types/product';
+import { CHRISTMAS_DISCOUNT, isChristmasDiscounted } from '@/config/seasonal';
 
 export interface PriceOverride {
   base_price: number | null;
@@ -98,6 +99,17 @@ export const applyPriceOverride = <T extends Product>(product: T): T => {
             typeof o.originalPrice === 'number' ? o.originalPrice : v.originalPrice,
         };
       });
+    }
+  }
+  if (isChristmasDiscounted(product.id)) {
+    const discount = (price: number, original?: number) => {
+      const reduced = Math.round(price * (1 - CHRISTMAS_DISCOUNT) * 100) / 100;
+      return { price: reduced, originalPrice: original && original > price ? original : price };
+    };
+    if (next.variants && next.variants.length) {
+      next.variants = next.variants.map((v) => ({ ...v, ...discount(v.price, v.originalPrice) }));
+    } else {
+      Object.assign(next, discount(next.price, next.originalPrice));
     }
   }
   // Always sync the outside (card) price to the first variant (the one displayed outside)

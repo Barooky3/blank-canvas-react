@@ -208,12 +208,12 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
                       !variant.inStock && 'opacity-50'
                     )}
                   >
-                    <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground whitespace-nowrap">
+                    <span className="min-w-0 truncate text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
                       {variant.label || `${variant.ml}ml`}
                     </span>
-                    <span aria-hidden="true" className="flex-1 min-w-2 border-b border-dotted border-border translate-y-[-3px]" />
+                    <span aria-hidden="true" className="flex-1 min-w-0 border-b border-dotted border-border translate-y-[-3px]" />
                     {variantDiscount && (
-                      <span className="text-[10px] text-muted-foreground line-through">
+                      <span className="shrink-0 text-[10px] text-muted-foreground line-through">
                         {formatPrice(variant.originalPrice!)}
                       </span>
                     )}

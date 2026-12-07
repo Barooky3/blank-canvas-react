@@ -1,5 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, HelpCircle, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, HelpCircle, Search, Snowflake, Sparkles } from 'lucide-react';
+import { CHRISTMAS_THEME } from '@/config/seasonal';
+import { SantaHat } from '@/components/SantaHat';
+import { ChristmasCountdown } from '@/components/home/ChristmasCountdown';
 import { useState } from 'react';
 import { lazy, Suspense } from 'react';
 import { Input } from '@/components/ui/input';
@@ -97,19 +100,29 @@ const Index = () => {
                   background: 'radial-gradient(circle at 50% 50%, hsl(345 50% 50% / 0.6), transparent 60%)'
                 }}
               />
-              <img 
-                src={logo} 
-                alt="Parforium" 
-                width={448}
-                height={492}
-                fetchPriority="high"
-                className="h-auto w-[150px] md:w-[180px] lg:w-[210px] mx-auto relative z-10 drop-shadow-2xl object-contain"
-              />
+              <div className="relative z-10 mx-auto w-[150px] md:w-[180px] lg:w-[210px]">
+                <img 
+                  src={logo} 
+                  alt="Parforium" 
+                  width={448}
+                  height={492}
+                  fetchPriority="high"
+                  className="h-auto w-full drop-shadow-2xl object-contain"
+                />
+                {CHRISTMAS_THEME && (
+                  <SantaHat className="absolute left-[22%] top-[-24%] w-[68%] rotate-[14deg]" />
+                )}
+              </div>
             </div>
             
             {/* Tagline */}
             <p className="font-display text-xs md:text-sm lg:text-base text-white/70 tracking-[0.2em] uppercase mt-4 md:mt-6 mb-6 hero-tagline-animate">
               The Fragrance Library
+              {CHRISTMAS_THEME && (
+                <span className="mt-2 block text-[0.65rem] md:text-xs text-festive-gold tracking-[0.3em]">
+                  Christmas Edition
+                </span>
+              )}
               {isPortlaoise && (
                 <span className="mt-2 flex items-center justify-center gap-2 text-[0.65rem] md:text-xs text-accent/90 tracking-[0.25em]">
                   <span className="h-px w-4 bg-accent/40" aria-hidden="true" />
@@ -119,7 +132,7 @@ const Index = () => {
               )}
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 hero-buttons-animate">
+            <div className={`flex flex-col sm:flex-row items-center justify-center gap-3 hero-buttons-animate ${CHRISTMAS_THEME ? 'sm:mb-20' : ''}`}>
 
               <Button 
                 size="lg" 
@@ -129,6 +142,23 @@ const Index = () => {
                 {t('hero.shopNow')}
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
+              {CHRISTMAS_THEME && (
+                <div className="flex flex-col sm:relative">
+                  <Button
+                    size="lg"
+                    className="h-12 px-10 text-[11px] font-medium tracking-[0.15em] uppercase bg-festive text-festive-foreground border border-festive-gold/60 hover:bg-festive/90 rounded-none active:scale-[0.98] transition-all"
+                    asChild
+                  >
+                    <Link to="/christmas-market">
+                      <Snowflake className="h-4 w-4 mr-2 text-festive-gold" aria-hidden="true" />
+                      Christmas Market
+                    </Link>
+                  </Button>
+                  <div className="sm:absolute sm:inset-x-0 sm:top-full">
+                    <ChristmasCountdown />
+                  </div>
+                </div>
+              )}
               <Button 
                 variant="outline" 
                 size="lg" 
@@ -210,7 +240,7 @@ const Index = () => {
         <Button
           size="lg"
           variant="outline"
-  className="h-14 px-10 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-none border-2 border-accent bg-accent text-accent-foreground shadow-lg shadow-accent/20 hover:bg-transparent hover:text-accent active:scale-[0.98] transition-all"
+  className="h-auto min-h-14 max-w-full whitespace-normal text-center py-4 px-6 md:px-10 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-none border-2 border-accent bg-accent text-accent-foreground shadow-lg shadow-accent/20 hover:bg-transparent hover:text-accent active:scale-[0.98] transition-all"
   asChild
   >
   <Link to="/faq?open=why-cheap">
@@ -256,18 +286,30 @@ const Index = () => {
             </p>
           )}
           
-          <div className="text-center mt-10">
-            <Button 
-              size="lg" 
-              className="h-12 px-10 text-[11px] font-medium tracking-[0.12em] uppercase rounded-none bg-accent text-accent-foreground hover:bg-accent/90 active:scale-[0.98] transition-all"
-              asChild
-            >
-              <Link to="/shop">
-                {t('home.viewAllProducts')}
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </Button>
-          </div>
+  <div className="mt-10 flex flex-col items-center gap-3">
+  <Button
+  size="lg"
+  className="h-12 px-10 text-[11px] font-medium tracking-[0.12em] uppercase rounded-none bg-accent text-accent-foreground hover:bg-accent/90 active:scale-[0.98] transition-all"
+  asChild
+  >
+  <Link to="/shop">
+  {t('home.viewAllProducts')}
+  <ArrowRight className="h-4 w-4 ml-2" />
+  </Link>
+  </Button>
+  {CHRISTMAS_THEME && (
+  <Button
+  size="lg"
+  className="h-12 px-10 text-[11px] font-medium tracking-[0.12em] uppercase bg-festive text-festive-foreground border border-festive-gold/60 hover:bg-festive/90 rounded-none active:scale-[0.98] transition-all"
+  asChild
+  >
+  <Link to="/christmas-market">
+  <Snowflake className="h-4 w-4 mr-2 text-festive-gold" aria-hidden="true" />
+  Christmas Market
+  </Link>
+  </Button>
+  )}
+  </div>
         </div>
       </section>
 

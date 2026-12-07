@@ -47,6 +47,11 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        festive: {
+          DEFAULT: "hsl(var(--festive))",
+          foreground: "hsl(var(--festive-foreground))",
+          gold: "hsl(var(--festive-gold))",
+        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",

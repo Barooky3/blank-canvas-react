@@ -36,6 +36,7 @@ const Index = lazyWithReload(() => import("./pages/Index"));
 
 // Lazy-loaded routes for code splitting
 const Shop = lazyWithReload(() => import("./pages/Shop"));
+const ChristmasMarket = lazyWithReload(() => import("./pages/ChristmasMarket"));
 const ProductDetail = lazyWithReload(() => import("./pages/ProductDetail"));
 const Checkout = lazyWithReload(() => import("./pages/Checkout"));
 const Contact = lazyWithReload(() => import("./pages/Contact"));
@@ -94,6 +95,7 @@ const App = () => (
                 <Route path="/shop" element={<Shop />} />
                 <Route path="/shop/:category" element={<Shop />} />
                 <Route path="/collection" element={<Shop />} />
+                <Route path="/christmas-market" element={<ChristmasMarket />} />
                 <Route path="/men" element={<Shop />} />
                 <Route path="/women" element={<Shop />} />
                 <Route path="/product/:id" element={<ProductDetail />} />

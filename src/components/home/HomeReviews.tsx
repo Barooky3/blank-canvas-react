@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Star, Plus, ChevronLeft, ChevronRight, LogIn, GripVertical } from 'lucide-react';
+import { Star, Plus, ChevronLeft, ChevronRight, LogIn, GripVertical, ArrowUpToLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useReviews, applyReviewOrder, useReviewOrder } from '@/hooks/useReviews';
 import { ReviewItem } from '@/components/reviews/ReviewItem';
@@ -78,6 +78,7 @@ const HomeReviews = () => {
   const [submitOpen, setSubmitOpen] = useState(false);
   const [filter, setFilter] = useState<number | 'all'>('all');
   const [page, setPage] = useState(1);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const [order, setOrder] = useReviewOrder();
 
@@ -111,6 +112,15 @@ const HomeReviews = () => {
     // merge with any existing order so unseen ids aren't lost
     const merged = [...next, ...order.filter((id) => !next.includes(id))];
     setOrder(merged);
+  };
+
+  const pinToTop = (id: string) => {
+    const ids = sorted.filter((r) => !r.ownPending).map((r) => r.id);
+    const next = [id, ...ids.filter((x) => x !== id)];
+    setOrder([...next, ...order.filter((x) => !next.includes(x))]);
+    setSelectedId(null);
+    setFilter('all');
+    setPage(1);
   };
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -254,7 +264,7 @@ const HomeReviews = () => {
           </div>
 
           <p className="text-xs text-muted-foreground mb-4">
-            {isAdmin ? 'Admin: drag the handle to reorder · ' : 'Newest first · '}
+            {isAdmin ? 'Admin: click a review to move it to the top, or drag the handle to reorder · ' : 'Newest first · '}
             Showing {pageReviews.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–
             {(currentPage - 1) * PAGE_SIZE + pageReviews.length} of {filtered.length} reviews
           </p>
@@ -269,7 +279,42 @@ const HomeReviews = () => {
                 <div className="divide-y divide-border">
                   {pageReviews.map((review) => (
                     <SortableReviewRow key={review.id} id={review.id} isAdmin={isAdmin}>
-                      <ReviewItem review={review} isAdmin={isAdmin} onChanged={refresh} />
+                      {isAdmin && !review.ownPending ? (
+                        <div
+                          onClick={() => setSelectedId((s) => (s === review.id ? null : review.id))}
+                          className={`cursor-pointer transition-colors ${
+                            selectedId === review.id ? 'bg-accent/10 ring-1 ring-accent' : 'hover:bg-muted/20'
+                          }`}
+                        >
+                          <ReviewItem review={review} isAdmin={isAdmin} onChanged={refresh} />
+                          {selectedId === review.id && (
+                            <div className="flex items-center gap-2 px-3 pb-3">
+                              <Button
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  pinToTop(review.id);
+                                }}
+                              >
+                                <ArrowUpToLine className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                                Move to top
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedId(null);
+                                }}
+                              >
+                                Cancel
+                              </Button>
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <ReviewItem review={review} isAdmin={isAdmin} onChanged={refresh} />
+                      )}
                     </SortableReviewRow>
                   ))}
                 </div>

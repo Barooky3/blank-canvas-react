@@ -57,7 +57,59 @@
     --sidebar-accent-foreground: 350 20% 12%;
     --sidebar-border: 30 15% 85%;
     --sidebar-ring: 345 60% 32%;
+
+    /* Seasonal: pine green + gold, used by the Christmas theme */
+    --festive: 155 45% 20%;
+    --festive-foreground: 40 40% 96%;
+    --festive-gold: 42 70% 62%;
   }
+
+  html[data-theme="christmas"] {
+    --accent: 356 72% 38%;
+    --ring: 356 72% 38%;
+    --sidebar-ring: 356 72% 38%;
+  }
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, hsl(0 0% 100%) 0 45%, hsl(0 0% 100% / 0.5) 60%, transparent 72%);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+
+  @media (max-width: 640px) {
+  .snowflake:nth-child(2n) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
+
+.festive-hero {
+  background-color: hsl(var(--festive));
+  background-image:
+    radial-gradient(circle at 20% 30%, hsl(var(--festive-foreground) / 0.08) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, hsl(var(--festive-foreground) / 0.06) 0 2px, transparent 3px);
+  background-size: 48px 48px, 64px 64px;
+  border-bottom: 3px solid hsl(var(--accent));
 }
 
 @layer base {
