@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { useProductPadding, computePaddingAndScale } from '@/hooks/useProductPadding';
 import { useDisplayName } from '@/hooks/useProductName';
 import { applyStockOverride, useProductStockOverride } from '@/hooks/useProductStock';
-import { applyPriceOverride, useProductPriceOverride } from '@/hooks/useProductPrice';
+import { applyPriceOverride, useProductPriceOverride, CHRISTMAS_MARKET_SOURCE } from '@/hooks/useProductPrice';
 import { PaddingAdjuster } from '@/components/admin/PaddingAdjuster';
 import { NameEditor } from '@/components/admin/NameEditor';
 import { StockEditor } from '@/components/admin/StockEditor';
@@ -28,10 +28,12 @@ interface ProductCardProps {
   imageWrapperClassName?: string;
   /** Namespace the padding/scale override so this placement is independent (e.g. "new-arrivals"). */
   paddingContext?: string;
+  /** Show Christmas Market pricing and carry it to the product page. */
+  christmasMarket?: boolean;
 }
 
 export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
-  ({ product: rawProduct, className, imageAspect = 'portrait', imageBgClassName, hideCategoryBadge, imageWrapperClassName, paddingContext }, ref) => {
+  ({ product: rawProduct, className, imageAspect = 'portrait', imageBgClassName, hideCategoryBadge, imageWrapperClassName, paddingContext, christmasMarket }, ref) => {
 
     const { formatPrice } = useCurrency();
     const { t } = useLanguage();
@@ -39,7 +41,10 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
     // Subscribe so card re-renders on stock changes
     useProductStockOverride(rawProduct.id);
     useProductPriceOverride(rawProduct.id);
-    const product = applyPriceOverride(applyStockOverride(rawProduct));
+    const product = applyPriceOverride(applyStockOverride(rawProduct), { christmasMarket });
+    const productHref = christmasMarket
+      ? `/product/${rawProduct.id}?from=${CHRISTMAS_MARKET_SOURCE}`
+      : `/product/${rawProduct.id}`;
     const paddingKey = paddingContext ? `${product.id}::${paddingContext}` : product.id;
     const paddingOverride = useProductPadding(paddingKey);
     const displayName = useDisplayName(product.id, product.name);
@@ -85,7 +90,7 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
         )}
         {/* Image Container */}
         <Link
-          to={`/product/${product.id}`}
+          to={productHref}
           className={cn('block relative mb-2.5', imageWrapperClassName)}
         >
          {(() => {
@@ -183,7 +188,7 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
 
         {/* Content - Compact */}
         <div className="space-y-1.5">
-          <Link to={`/product/${product.id}`}>
+          <Link to={productHref}>
             <h3 className="text-xs font-medium text-foreground group-hover:text-accent transition-colors leading-tight line-clamp-2">
               {displayName}
             </h3>

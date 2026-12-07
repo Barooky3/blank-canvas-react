@@ -1,5 +1,5 @@
 import { useState, useEffect, forwardRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Zap, Shield, ShoppingBag, CreditCard, Home, ChevronRight, Star, StarHalf, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
@@ -18,7 +18,7 @@ import { useDisplayName } from '@/hooks/useProductName';
 import { PaddingAdjuster } from '@/components/admin/PaddingAdjuster';
 import { NameEditor } from '@/components/admin/NameEditor';
 import { PriceEditor } from '@/components/admin/PriceEditor';
-import { applyPriceOverride, useProductPriceOverride } from '@/hooks/useProductPrice';
+import { applyPriceOverride, useProductPriceOverride, CHRISTMAS_MARKET_SOURCE } from '@/hooks/useProductPrice';
 import { applyStockOverride, useProductStockOverride } from '@/hooks/useProductStock';
 import { StockEditor } from '@/components/admin/StockEditor';
 import { DescriptionEditor } from '@/components/admin/DescriptionEditor';
@@ -26,6 +26,7 @@ import { useDisplayDescription } from '@/hooks/useProductDescription';
 
 const ProductDetail = forwardRef<HTMLDivElement>((_, ref) => {
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
   const { addItem, toggleCart } = useCart();
   const { formatPrice } = useCurrency();
   const { user } = useAuth();
@@ -41,7 +42,10 @@ const ProductDetail = forwardRef<HTMLDivElement>((_, ref) => {
   // Subscribe to price + stock overrides so the page re-renders when admin saves
   useProductPriceOverride(id || '');
   useProductStockOverride(id || '');
-  const product = rawProduct ? applyPriceOverride(applyStockOverride(rawProduct)) : undefined;
+  const fromChristmasMarket = searchParams.get('from') === CHRISTMAS_MARKET_SOURCE;
+  const product = rawProduct
+    ? applyPriceOverride(applyStockOverride(rawProduct), { christmasMarket: fromChristmasMarket })
+    : undefined;
   const paddingOverride = useProductPadding(id || '');
   const displayName = useDisplayName(id || '', product?.name || '');
   const displayDescription = useDisplayDescription(id || '', product?.description || '');

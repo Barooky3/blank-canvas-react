@@ -78,7 +78,12 @@ export const useProductPriceOverride = (productId: string): PriceOverride | null
   return cache[productId] || null;
 };
 
-export const applyPriceOverride = <T extends Product>(product: T): T => {
+export const CHRISTMAS_MARKET_SOURCE = 'christmas-market';
+
+export const applyPriceOverride = <T extends Product>(
+  product: T,
+  options: { christmasMarket?: boolean } = {}
+): T => {
   const ov = cache[product.id];
   const next: T = { ...product };
   if (ov) {
@@ -101,7 +106,7 @@ export const applyPriceOverride = <T extends Product>(product: T): T => {
       });
     }
   }
-  if (isChristmasDiscounted(product.id)) {
+  if (options.christmasMarket && isChristmasDiscounted(product.id)) {
     const discount = (price: number, original?: number) => {
       const reduced = Math.round(price * (1 - CHRISTMAS_DISCOUNT) * 100) / 100;
       return { price: reduced, originalPrice: original && original > price ? original : price };
