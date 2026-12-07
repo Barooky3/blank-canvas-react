@@ -71,7 +71,7 @@ export const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
-            <span className="text-base sm:text-[1.35rem] md:text-xl font-semibold tracking-[0.15em] text-foreground uppercase">
+            <span className="text-sm min-[400px]:text-base sm:text-[1.35rem] md:text-xl font-semibold tracking-[0.12em] sm:tracking-[0.15em] text-foreground uppercase">
               Parforium
             </span>
           </Link>
@@ -106,7 +106,7 @@ export const Header = () => {
           </nav>
 
           {/* Mobile FAQ — prominent centered pill with glow */}
-          <div className="md:hidden flex-1 flex items-center justify-center px-1 sm:px-2 min-w-0">
+          <div className="md:hidden flex-1 flex items-center justify-center px-2 min-w-0">
             <Link
               to="/faq"
               className={cn(

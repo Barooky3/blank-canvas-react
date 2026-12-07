@@ -240,7 +240,7 @@ const Index = () => {
         <Button
           size="lg"
           variant="outline"
-  className="h-14 px-10 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-none border-2 border-accent bg-accent text-accent-foreground shadow-lg shadow-accent/20 hover:bg-transparent hover:text-accent active:scale-[0.98] transition-all"
+  className="h-auto min-h-14 max-w-full whitespace-normal text-center py-4 px-6 md:px-10 text-xs md:text-sm font-semibold tracking-[0.14em] uppercase rounded-none border-2 border-accent bg-accent text-accent-foreground shadow-lg shadow-accent/20 hover:bg-transparent hover:text-accent active:scale-[0.98] transition-all"
   asChild
   >
   <Link to="/faq?open=why-cheap">
