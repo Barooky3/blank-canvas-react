@@ -68,22 +68,21 @@ const ChristmasMarket = () => {
 
       {exclusiveProducts.length > 0 && (
         <section aria-labelledby="exclusives-heading" className="container pt-8 md:pt-12">
-          <div className="mx-auto max-w-4xl border-y border-festive-gold/40 py-6 md:py-8">
-            <div className="mb-5 flex flex-col gap-2 md:mb-6 md:flex-row md:items-end md:justify-between md:gap-8">
-              <div className="flex flex-col gap-1.5">
-                <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-festive-gold">
-                  <Snowflake className="h-3 w-3" aria-hidden="true" />
-                  Only here, only this season
-                </p>
-                <h2 id="exclusives-heading" className="font-display text-xl md:text-2xl text-foreground text-balance">
-                  Christmas Market Exclusives
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground text-pretty md:text-right">
-                These four fragrances are not available outside of the Christmas Market and will leave when the market closes.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+  <div className="border border-festive-gold/50 px-4 py-6 md:px-8 md:py-8">
+  <div className="mx-auto mb-6 flex max-w-xl flex-col items-center gap-2 text-center md:mb-7">
+  <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-festive-gold">
+  <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+  Only here, only this season
+  <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+  </p>
+  <h2 id="exclusives-heading" className="font-display text-2xl md:text-3xl text-foreground text-balance">
+  Christmas Market Exclusives
+  </h2>
+  <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+  These four fragrances are not available outside of the Christmas Market and will leave when the market closes.
+  </p>
+  </div>
+  <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
               {exclusiveProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
