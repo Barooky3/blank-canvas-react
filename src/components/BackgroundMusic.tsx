@@ -9,7 +9,8 @@ export const BackgroundMusic = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [muted, setMuted] = useState(() => {
     try {
-      return localStorage.getItem(MUTE_STORAGE_KEY) === '1';
+      localStorage.removeItem(MUTE_STORAGE_KEY);
+      return sessionStorage.getItem(MUTE_STORAGE_KEY) === '1';
     } catch {
       return false;
     }
@@ -44,7 +45,7 @@ export const BackgroundMusic = () => {
     setMuted((prev) => {
       const next = !prev;
       try {
-        localStorage.setItem(MUTE_STORAGE_KEY, next ? '1' : '0');
+        sessionStorage.setItem(MUTE_STORAGE_KEY, next ? '1' : '0');
       } catch {
         /* storage unavailable */
       }
