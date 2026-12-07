@@ -10,6 +10,7 @@ export const isChristmasDiscounted = (productId: string) =>
 // Fragrances shown in the Christmas Market collection: warm, spicy, sweet,
 // ambery, tobacco and gourmand scents that perform best in cold weather.
 export const WINTER_FRAGRANCE_IDS = [
+  'oajan',
   'tom-ford-tobacco-vanille',
   'khamrah-parfum',
   'khamrah-qahwa',
