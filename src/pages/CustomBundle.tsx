@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { getFragrances } from '@/data/products';
+import { getActiveChristmasExclusives } from '@/data/christmasExclusives';
 import { Product, ProductVariant } from '@/types/product';
 import { useCart } from '@/contexts/CartContext';
 import { cn } from '@/lib/utils';
@@ -121,7 +122,7 @@ const CustomBundle = () => {
 
   // Apply current price + stock overrides to all fragrances (re-runs when overrides change)
   const fragrances = (() => {
-    const all = getFragrances()
+    const all = [...getFragrances(), ...getActiveChristmasExclusives()]
       .filter(p => p.variants && p.variants.length > 0)
       .map(applyStockOverride)
       .map((p) => applyPriceOverride(p));
