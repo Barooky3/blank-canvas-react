@@ -55,7 +55,7 @@ export const BackgroundMusic = () => {
 
   return (
     <>
-      <audio ref={audioRef} src={MUSIC_SRC} loop preload="auto" />
+      <audio ref={audioRef} src={MUSIC_SRC} loop preload="none" />
       <button
         type="button"
         onClick={toggle}
