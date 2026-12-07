@@ -110,7 +110,7 @@ const Index = () => {
                   className="h-auto w-full drop-shadow-2xl object-contain"
                 />
                 {CHRISTMAS_THEME && (
-                  <SantaHat className="absolute left-[21%] top-[-18%] w-[52%] -rotate-[14deg] drop-shadow-lg" />
+                  <SantaHat className="absolute left-[23%] top-[-22%] w-[54%] -rotate-[6deg] text-white" />
                 )}
               </div>
             </div>
@@ -132,7 +132,7 @@ const Index = () => {
               )}
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 hero-buttons-animate">
+            <div className={`flex flex-col sm:flex-row items-center justify-center gap-3 hero-buttons-animate ${CHRISTMAS_THEME ? 'sm:mb-20' : ''}`}>
 
               <Button 
                 size="lg" 
