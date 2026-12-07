@@ -83,11 +83,13 @@ const ChristmasMarket = () => {
   These four fragrances are not available outside of the Christmas Market and will leave when the market closes.
   </p>
   </div>
-  <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
-              {exclusiveProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+<div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-auto md:grid md:max-w-4xl md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+{exclusiveProducts.map((product) => (
+<div key={product.id} className="w-[44%] shrink-0 snap-start md:w-auto">
+<ProductCard product={product} />
+</div>
+))}
+</div>
           </div>
         </section>
       )}
