@@ -5,7 +5,6 @@ import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
 import { Snowfall } from '@/components/Snowfall';
 import { CHRISTMAS_THEME } from '@/config/seasonal';
-import { BackgroundMusic } from '@/components/BackgroundMusic';
 import { useLocation } from 'react-router-dom';
 
 const isDynamicImportError = (error: unknown) => {
@@ -75,7 +74,6 @@ export const Layout = ({ children }: LayoutProps) => {
       <Footer />
       <CartDrawer />
       {CHRISTMAS_THEME && showDeferred && <Snowfall />}
-      {!isAdminRoute && <BackgroundMusic />}
       {showDeferred && (
         <Suspense fallback={null}>
           {SHOW_SOCIAL_PROOF_POPUP && <SocialProofPopup />}
