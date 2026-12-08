@@ -31,8 +31,7 @@ import {
   type GiftPackagingLine,
 } from '@/components/checkout/GiftPackagingOption';
 
-// Temporarily Belgium-wide. To restore: { country: 'Ireland', city: 'Portlaoise' }
-const COD_LOCATION: { country: string; city: string | null } = { country: 'Belgium', city: null };
+const COD_LOCATION: { country: string; city: string | null } = { country: 'Ireland', city: 'Portlaoise' };
 
 const COUNTRIES = [
   'Netherlands', 'Belgium', 'Germany', 'France', 'United Kingdom', 'Spain', 'Italy',
