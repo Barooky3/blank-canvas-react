@@ -33,7 +33,7 @@ const CartItemImage = ({ item }: { item: CartItemType }) => {
 };
 
 export const CartDrawer = () => {
-  const { isOpen, closeCart, items, removeItem, updateQuantity, totalPrice, subtotalBeforeDiscount, freeItemDiscount, freeItemsCount } = useCart();
+  const { isOpen, closeCart, items, removeItem, updateQuantity, totalPrice, subtotalBeforeDiscount, freeItemDiscount, freeItemsCount, getFreeUnits } = useCart();
   const { formatPrice } = useCurrency();
   const { t } = useLanguage();
 
@@ -65,6 +65,7 @@ export const CartDrawer = () => {
                 {items.map((item) => {
                   const cartKey = item.selectedMl ? `${item.product.id}-${item.selectedMl}` : item.product.id;
                   const displayPrice = item.selectedPrice || item.product.price;
+                  const freeUnits = getFreeUnits(item);
                   const isCustomBundle = item.product.id.startsWith('custom-bundle-');
                   const productHref = isCustomBundle ? `/custom-bundle?edit=${item.product.id}` : `/product/${item.product.id}`;
                   return (
@@ -77,7 +78,16 @@ export const CartDrawer = () => {
                           {item.product.name}
                         </Link>
                         {item.selectedMl && <p className="text-xs text-muted-foreground mt-0.5">{item.selectedMl}ml</p>}
-                        <p className="text-sm font-semibold text-foreground mt-1">{formatPrice(displayPrice)}</p>
+                        {freeUnits > 0 ? (
+                          <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm">
+                            <span className="text-muted-foreground line-through">{formatPrice(displayPrice)}</span>
+                            <span className="font-semibold uppercase tracking-wide text-accent">
+                              {item.quantity > 1 ? `${freeUnits} of ${item.quantity} free` : 'Free'}
+                            </span>
+                          </p>
+                        ) : (
+                          <p className="text-sm font-semibold text-foreground mt-1">{formatPrice(displayPrice)}</p>
+                        )}
                         <div className="flex items-center justify-between mt-3">
                           <div className="flex items-center border border-border">
                             <Button variant="ghost" size="icon" className="h-8 w-8 rounded-none hover:bg-secondary" onClick={() => updateQuantity(item.product.id, item.quantity - 1, item.selectedMl)}>

@@ -102,7 +102,7 @@ const CountryCombobox = ({ value, onSelect }: { value: string; onSelect: (value:
 };
 
 const Checkout = () => {
-  const { items, totalPrice, subtotalBeforeDiscount, freeItemDiscount, freeItemsCount, clearCart } = useCart();
+  const { items, totalPrice, subtotalBeforeDiscount, freeItemDiscount, freeItemsCount, clearCart, getFreeUnits } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrency();
   const { t } = useLanguage();
@@ -552,6 +552,7 @@ const Checkout = () => {
             {items.map((item) => {
               const cartKey = item.selectedMl ? `${item.product.id}-${item.selectedMl}` : item.product.id;
               const displayPrice = item.selectedPrice || item.product.price;
+              const freeUnits = getFreeUnits(item);
               return (
                 <div key={cartKey} className="flex items-center gap-3">
                   <div className={cn("w-10 h-12 bg-secondary/50 overflow-hidden flex-shrink-0 rounded border border-border", item.product.imagePadding && "p-0.5")}>
@@ -571,7 +572,16 @@ const Checkout = () => {
                       {item.quantity > 1 && `${item.quantity}× `}{item.selectedMl && `${item.selectedMl}ml`}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-foreground">{formatPrice(displayPrice * item.quantity)}</p>
+                  {freeUnits > 0 ? (
+                    <div className="flex flex-col items-end">
+                      <span className="text-xs text-muted-foreground line-through">{formatPrice(displayPrice * item.quantity)}</span>
+                      <span className="text-sm font-semibold text-accent">
+                        {freeUnits >= item.quantity ? 'FREE' : formatPrice(displayPrice * (item.quantity - freeUnits))}
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="text-sm font-semibold text-foreground">{formatPrice(displayPrice * item.quantity)}</p>
+                  )}
                 </div>
               );
             })}
