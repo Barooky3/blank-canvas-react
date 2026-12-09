@@ -71,7 +71,7 @@ export const ProductAttributes = ({ productId }: Props) => {
   };
 
   return (
-    <div className="relative bg-background/40 backdrop-blur-md border border-border/60 p-6 md:p-8">
+    <div className="relative bg-background/80 md:bg-background/40 md:backdrop-blur-md border border-border/60 p-6 md:p-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">

@@ -83,11 +83,11 @@
   position: absolute;
   top: -12px;
   border-radius: 9999px;
-  background: radial-gradient(circle, hsl(0 0% 100%) 0 45%, hsl(0 0% 100% / 0.5) 60%, transparent 72%);
+  background: hsl(0 0% 100%);
   animation-name: snow-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  will-change: transform;
+  contain: strict;
 }
 
 @keyframes snow-fall {
@@ -95,9 +95,10 @@
   100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
 }
 
-  @media (max-width: 640px) {
-  .snowflake:nth-child(2n) { display: none; }
-  }
+/* Mobile Safari composites every flake as its own layer; keep only a handful. */
+@media (max-width: 767px) {
+  .snowflake:nth-child(n + 11) { display: none; }
+}
 
   @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }

@@ -50,7 +50,7 @@ export const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -60,7 +60,7 @@ export const Header = () => {
 
   return (
     <header 
-      className="fixed left-0 right-0 z-40 bg-background/40 backdrop-blur-md border-b border-border/30"
+      className="fixed left-0 right-0 z-40 bg-background/95 md:bg-background/40 md:backdrop-blur-md border-b border-border/30"
       style={{
         top: 'var(--promo-banner-height, 0px)',
         transition: 'top 0.3s ease-out',
