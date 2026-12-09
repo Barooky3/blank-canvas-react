@@ -5,25 +5,28 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 
-const POLL_ID = 'next-arrival-2026-11-iii';
+const POLL_ID = 'next-arrival-2026-12-i';
 const ADMIN_EMAILS = ['ewhz3384@gmail.com', 'elkhabirmalik@gmail.com'];
 
+// `scale` keeps bottles in real-life proportion: the 70ml Grand Soir is shorter than the 125ml Sedley.
 const OPTIONS = [
   {
-    key: 'sospiro-vibrato',
-    label: 'Sospiro Vibrato',
-    image: '/images/products/sospiro-vibrato.png',
+    key: 'mfk-grand-soir',
+    label: 'MFK Grand Soir',
+    image: '/images/products/mfk-grand-soir.png',
+    scale: 0.9,
   },
   {
-    key: 'pdm-greenley',
-    label: 'Parfums de Marly Greenley',
-    image: '/images/products/pdm-greenley.png',
+    key: 'pdm-sedley',
+    label: 'Parfums de Marly Sedley',
+    image: '/images/products/pdm-sedley.png',
+    scale: 1,
   },
 ] as const;
 
 const LAST_WINNER = {
-  name: 'Giardini di Toscana Bianco Latte',
-  image: '/images/products/giardini-bianco-latte.png',
+  name: 'Sospiro Vibrato',
+  image: '/images/products/sospiro-vibrato.png',
 };
 
 function getFingerprint(): string {
@@ -127,12 +130,15 @@ const NextFragrancePoll = () => {
                     !voted && 'cursor-pointer hover:-translate-y-0.5'
                   )}
                 >
-                  <img
-                    src={opt.image}
-                    alt={opt.label}
-                    loading="lazy"
-                    className="w-full h-full object-contain p-1.5 md:p-3 transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <div className="w-full h-full flex items-end justify-center p-1.5 md:p-3">
+                    <img
+                      src={opt.image}
+                      alt={opt.label}
+                      loading="lazy"
+                      style={{ height: `${opt.scale * 100}%` }}
+                      className="w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                   {isPick && (
                     <div className="absolute top-1.5 right-1.5 bg-accent text-accent-foreground rounded-full p-1 shadow">
                       <Check className="h-3 w-3" />
