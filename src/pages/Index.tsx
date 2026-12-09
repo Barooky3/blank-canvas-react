@@ -28,9 +28,9 @@ const Index = () => {
   const { isPortlaoise } = useGeoCity();
   const navigate = useNavigate();
   const newArrivals = [
+    getProductById('sospiro-vibrato'),
     getProductById('jpg-ultra-male'),
     getProductById('giardini-bianco-latte'),
-    getProductById('baccarat-rouge-540-extrait'),
   ].filter(Boolean);
   const [searchQuery, setSearchQuery] = useState('');
 

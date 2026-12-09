@@ -2634,6 +2634,42 @@ export const products: Product[] = [
       { ml: 100, price: 49.99, inStock: true },
     ],
   },
+  {
+    id: 'sospiro-vibrato',
+    addedAt: '2026-12-09',
+    name: 'Vibrato',
+    brand: 'Sospiro',
+    price: 49.99,
+    category: 'unisex',
+    description: 'A bright, airy musk: sparkling grapefruit and bergamot lifted by jasmine and magnolia, a spicy-herbal ginger heart dusted with powder, settling into clean musk, cedar, amber, patchouli and orris.',
+    scentNotes: {
+      top: ['Grapefruit', 'Bergamot', 'Jasmine', 'Magnolia'],
+      heart: ['Ginger', 'Herbal Notes', 'Powdery Notes'],
+      base: ['Musk', 'Cedar', 'Amber', 'Patchouli', 'Orris Root'],
+    },
+    scentNoteImages: {
+      'Grapefruit': '/scent-notes/grapefruit.png',
+      'Bergamot': '/scent-notes/bergamot.png',
+      'Jasmine': '/scent-notes/jasmine.png',
+      'Magnolia': '/scent-notes/magnolia.png',
+      'Ginger': '/scent-notes/ginger.png',
+      'Herbal Notes': '/scent-notes/green-notes.png',
+      'Powdery Notes': '/scent-notes/powdery-notes.png',
+      'Musk': '/scent-notes/musk.png',
+      'Cedar': '/scent-notes/cedar.png',
+      'Amber': '/scent-notes/amber.png',
+      'Patchouli': '/scent-notes/patchouli.png',
+      'Orris Root': '/scent-notes/iris.png',
+    },
+    accentColor: '#9FB4C7',
+    image: '/images/products/sospiro-vibrato.png',
+    affiliateUrl: '/product/sospiro-vibrato',
+    inStock: true,
+    featured: true,
+    variants: [
+      { ml: 100, price: 49.99, inStock: true },
+    ],
+  },
 ];
 
 
