@@ -85,10 +85,26 @@ const ProofCarousel = () => {
     window.addEventListener('touchcancel', endDrag);
     window.addEventListener('blur', endDrag);
 
-    raf = requestAnimationFrame(step);
+    let running = false;
+    const start = () => {
+      if (running) return;
+      running = true;
+      lastTs = 0;
+      raf = requestAnimationFrame(step);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+    observer.observe(el);
 
     return () => {
-      cancelAnimationFrame(raf);
+      observer.disconnect();
+      stop();
       window.removeEventListener('mousemove', onWindowMouseMove);
       window.removeEventListener('touchmove', onWindowTouchMove);
       window.removeEventListener('mouseup', endDrag);
