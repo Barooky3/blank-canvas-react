@@ -29,7 +29,11 @@ interface CartContextType extends CartState {
   subtotalBeforeDiscount: number;
   freeItemDiscount: number;
   freeItemsCount: number;
+  getFreeUnits: (item: CartItem) => number;
 }
+
+const getCartKey = (item: CartItem) =>
+  item.selectedMl ? `${item.product.id}-${item.selectedMl}` : item.product.id;
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -180,30 +184,34 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   // Calculate "Buy 3 Get Cheapest Free" discount (bundles + fragrances all count)
   const calculateFreeItemDiscount = () => {
     // Expand all items (bundles + fragrances) by quantity
-    const allItems: number[] = [];
+    const allItems: { key: string; price: number }[] = [];
     state.items.forEach(item => {
       const price = item.selectedPrice || item.product.price;
+      const key = getCartKey(item);
       for (let i = 0; i < item.quantity; i++) {
-        allItems.push(price);
+        allItems.push({ key, price });
       }
     });
 
     // Sort prices from lowest to highest
-    allItems.sort((a, b) => a - b);
+    allItems.sort((a, b) => a.price - b.price);
 
     // For every 3 items, the cheapest is free
     const freeItemsCount = Math.floor(allItems.length / 3);
     let discount = 0;
-    
+    const freeUnitsByKey: Record<string, number> = {};
+
     // The cheapest items become free (first N items after sorting)
     for (let i = 0; i < freeItemsCount; i++) {
-      discount += allItems[i];
+      discount += allItems[i].price;
+      freeUnitsByKey[allItems[i].key] = (freeUnitsByKey[allItems[i].key] || 0) + 1;
     }
 
-    return { discount, freeItemsCount };
+    return { discount, freeItemsCount, freeUnitsByKey };
   };
 
-  const { discount: freeItemDiscount, freeItemsCount } = calculateFreeItemDiscount();
+  const { discount: freeItemDiscount, freeItemsCount, freeUnitsByKey } = calculateFreeItemDiscount();
+  const getFreeUnits = (item: CartItem) => freeUnitsByKey[getCartKey(item)] || 0;
   const totalPrice = subtotalBeforeDiscount - freeItemDiscount;
 
   return (
@@ -222,6 +230,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         subtotalBeforeDiscount,
         freeItemDiscount,
         freeItemsCount,
+        getFreeUnits,
       }}
     >
       {children}
