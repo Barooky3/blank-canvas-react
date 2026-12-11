@@ -21,6 +21,7 @@ import { useBannedStatus } from '@/hooks/useBannedStatus';
 import { useAuth } from '@/contexts/AuthContext';
 import { VOUCHER } from '@/config/voucher';
 import { CHRISTMAS_THEME } from '@/config/seasonal';
+import { ttqCheckoutEvent, ttqOrderPlaced } from '@/lib/tiktok';
 import {
   GiftPackagingOption,
   GIFT_PACKAGING_FEE,
@@ -216,6 +217,21 @@ const Checkout = () => {
   const shippingCost = formData.country ? getShippingCost(formData.country, shippingMethod) : 0;
   const currentTotal = (appliedDiscount ? totalPrice * (1 - appliedDiscount.percent / 100) : totalPrice) + shippingCost + giftPackagingCost;
 
+  const trackedLines = items.map((item) => ({
+    id: item.product.id,
+    name: item.product.name,
+    price: item.selectedPrice || item.product.price,
+    quantity: item.quantity,
+  }));
+
+  const initiateCheckoutSent = useRef(false);
+  useEffect(() => {
+    if (initiateCheckoutSent.current || items.length === 0 || searchParams.get('completed')) return;
+    initiateCheckoutSent.current = true;
+    ttqCheckoutEvent('InitiateCheckout', trackedLines, totalPrice);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length]);
+
   const buildOrderContext = () => {
     const fd = formDataRef.current;
     const cartItems = items.map(item => ({
@@ -273,6 +289,7 @@ const Checkout = () => {
       return;
     }
     const finalTotal = buildOrderContext();
+    ttqCheckoutEvent('AddPaymentInfo', trackedLines, finalTotal);
     navigate(`/${route}?total=${finalTotal.toFixed(2)}`);
   };
 
@@ -309,6 +326,7 @@ const Checkout = () => {
           firstVisitAt: getFirstVisitAt(),
         },
       });
+      ttqOrderPlaced(ctx);
       clearCart();
       sessionStorage.removeItem('checkoutOrderContext');
       try { localStorage.removeItem('checkoutOrderContext'); } catch {}

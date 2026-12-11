@@ -5,6 +5,7 @@ import { ArrowLeft, Shield, Loader2, Lock, Copy, AlertTriangle } from 'lucide-re
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { ttqOrderPlaced } from '@/lib/tiktok';
 import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/contexts/CartContext';
 import { useCurrency } from '@/contexts/CurrencyContext';
@@ -73,6 +74,7 @@ const BancontactPayment = () => {
           firstVisitAt: getFirstVisitAt(),
         },
       });
+      ttqOrderPlaced(ctx);
       clearCart();
       sessionStorage.removeItem('checkoutOrderContext');
       try { localStorage.removeItem('checkoutOrderContext'); } catch {}

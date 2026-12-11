@@ -23,6 +23,7 @@ import { applyStockOverride, useProductStockOverride } from '@/hooks/useProductS
 import { StockEditor } from '@/components/admin/StockEditor';
 import { DescriptionEditor } from '@/components/admin/DescriptionEditor';
 import { useDisplayDescription } from '@/hooks/useProductDescription';
+import { ttqTrack } from '@/lib/tiktok';
 
 const ProductDetail = forwardRef<HTMLDivElement>((_, ref) => {
   const { id } = useParams<{ id: string }>();
@@ -71,6 +72,17 @@ const ProductDetail = forwardRef<HTMLDivElement>((_, ref) => {
   const displayPrice = selectedVariant?.price || product?.price || 0;
   const displayOriginalPrice = selectedVariant?.originalPrice || product?.originalPrice;
   const isInStock = selectedVariant?.inStock ?? product?.inStock ?? false;
+
+  useEffect(() => {
+    if (!product) return;
+    ttqTrack('ViewContent', {
+      contents: [{ content_id: product.id, content_name: product.name, content_type: 'product', quantity: 1, price: product.price }],
+      content_type: 'product',
+      value: product.price,
+      currency: 'EUR',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product?.id]);
 
   if (!product) {
     return (
