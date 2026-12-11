@@ -10,6 +10,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Layout } from "@/components/layout";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { TikTokPageTracker } from "@/components/TikTokPageTracker";
 import { GeoDebug } from "@/components/GeoDebug";
 
 const isDynamicImportError = (error: unknown) => {
@@ -86,7 +87,8 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <ScrollToTop />
+            <ScrollToTop />
+            <TikTokPageTracker />
           <GeoDebug />
           <Layout>
             <Suspense fallback={<PageLoader />}>

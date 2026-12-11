@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
 import { Product, CartItem } from '@/types/product';
+import { ttqTrack } from '@/lib/tiktok';
 
 interface CartState {
   items: CartItem[];
@@ -139,6 +140,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const addItem = (product: Product, selectedMl?: number, selectedPrice?: number) => {
     dispatch({ type: 'ADD_ITEM', payload: { product, selectedMl, selectedPrice } });
     dispatch({ type: 'OPEN_CART' });
+    const price = selectedPrice ?? product.price;
+    ttqTrack('AddToCart', {
+      contents: [{ content_id: product.id, content_name: product.name, quantity: 1, price }],
+      content_type: 'product',
+      value: price,
+      currency: 'EUR',
+    });
   };
 
   const removeItem = (productId: string, selectedMl?: number) => {
