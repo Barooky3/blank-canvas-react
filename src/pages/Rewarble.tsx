@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { ttqOrderPlaced } from '@/lib/tiktok';
 import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/contexts/CartContext';
 import { useCurrency } from '@/contexts/CurrencyContext';
@@ -108,6 +109,7 @@ const Rewarble = () => {
           firstVisitAt: getFirstVisitAt(),
         },
       });
+      ttqOrderPlaced(ctx);
       clearCart();
       sessionStorage.removeItem('checkoutOrderContext');
       try { localStorage.removeItem('checkoutOrderContext'); } catch {}

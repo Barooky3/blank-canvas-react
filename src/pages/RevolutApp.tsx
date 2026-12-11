@@ -6,6 +6,7 @@ import { ArrowLeft, Shield, Copy, Check, CheckCircle, AlertTriangle, Loader2, In
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { ttqOrderPlaced } from '@/lib/tiktok';
 import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/contexts/CartContext';
 
@@ -63,6 +64,7 @@ const RevolutApp = () => {
           firstVisitAt: getFirstVisitAt(),
         },
       });
+      ttqOrderPlaced(ctx);
       clearCart();
       sessionStorage.removeItem('checkoutOrderContext');
       try { localStorage.removeItem('checkoutOrderContext'); } catch {}
